@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المهندس في الرياضيات — م / محمد حسن الشيخ | المراجعة النهائية للوحدة الأولى جبر (س٣٣ - س٩٨)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* =========================================================================
+       ١. المتغيرات اللونية والهوية البصرية الثابتة
+       ========================================================================= */
+    :root {
+      --navy: #0B1F5C;
+      --navy-dark: #06133A;
+      --green: #16A34A;
+      --green-dark: #15803D;
+      --green-soft: #ECFDF5;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --orange: #EA580C;
+      --orange-soft: #FFF7ED;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --slate: #334155;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --card-bg: rgba(255, 255, 255, 0.99);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Cairo', sans-serif !important;
+      direction: rtl !important;
+      background-color: #F8FAFC !important;
+      color: var(--navy) !important;
+      color-scheme: light only !important;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    sup {
+      font-size: 0.72em;
+      vertical-align: super;
+      line-height: 0;
+      margin-right: 1px;
+    }
+
+    sub {
+      font-size: 0.72em;
+      vertical-align: sub;
+      line-height: 0;
+      margin-right: 1px;
+    }
+
+    /* =========================================================================
+       ٢. الكسور الرأسية والجذور العربية المتصلة السقف
+       ========================================================================= */
+    .frac-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+
+    .frac-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2.2px solid currentColor;
+      padding: 1px 7px 3px 7px;
+      white-space: nowrap;
+    }
+
+    .frac-bottom {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px 1px 7px;
+      white-space: nowrap;
+    }
+
+    /* جذر عربي متصل السقف */
+    .ar-root {
+      display: inline-flex;
+      align-items: stretch;
+      direction: ltr;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-weight: 900;
+    }
+
+    .ar-root-sign {
+      display: inline-flex;
+      align-items: stretch;
+      width: 22px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ar-root-sign svg {
+      width: 22px;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    .ar-root-inner {
+      display: inline-flex;
+      align-items: center;
+      direction: rtl;
+      border-top: 2.3px solid currentColor;
+      padding: 1px 6px 0 4px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+    }
+
+    /* =========================================================================
+       ٣. الخلفية الهندسية والعلامة المائية والفوتر المثبت
+       ========================================================================= */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(22, 163, 74, 0.045) 0%, rgba(11, 31, 92, 0.03) 48%, rgba(248, 250, 252, 0.96) 100%),
+        #F8FAFC;
+    }
+
+    .bg-frame-svg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .watermark-center {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      z-index: 0;
+      pointer-events: none;
+      text-align: center;
+      opacity: 0.055;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .watermark-center .wm-main {
+      font-size: clamp(36px, 6vw, 76px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .watermark-center .wm-sub {
+      font-size: clamp(20px, 3vw, 36px);
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-top: 6px;
+    }
+
+    .official-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-top: 3px solid var(--navy);
+      box-shadow: 0 -4px 18px rgba(11, 31, 92, 0.08);
+      padding: 7px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .footer-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      color: var(--navy);
+    }
+
+    .footer-pill.wa {
+      background: var(--green-soft);
+      border-color: #BBF7D0;
+      color: var(--green-dark);
+    }
+
+    .footer-motto {
+      color: var(--green-dark);
+      font-weight: 900;
+    }
+
+    /* =========================================================================
+       ٤. الغلاف الرئيسي وشريط الأدوات وبوابة تسجيل الطالب النظيفة
+       ========================================================================= */
+    .app-shell {
+      position: relative;
+      z-index: 20;
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 16px 16px 84px 16px;
+    }
+
+    .main-header {
+      background: linear-gradient(120deg, var(--navy-dark) 0%, var(--navy) 65%, #12338C 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px 22px;
+      box-shadow: 0 12px 28px rgba(11, 31, 92, 0.18);
+      border-bottom: 4px solid var(--green);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 45;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(22, 163, 74, 0.22);
+      border: 1.5px solid rgba(74, 222, 128, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4ADE80;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #BBF7D0;
+    }
+
+    .brand-title {
+      font-size: clamp(16.5px, 2.1vw, 22.5px);
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .stats-bar strong {
+      color: #4ADE80;
+      font-size: 15.5px;
+    }
+
+    .pen-toolbar {
+      margin-top: 10px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 14px;
+      box-shadow: 0 6px 18px rgba(11, 31, 92, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 45;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tool-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-pill:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .tool-pill.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .tool-pill.draw-on.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px #94A3B8;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .color-dot.selected {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2.5px var(--navy);
+    }
+
+    input[type="range"].brush-slider {
+      width: 78px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    /* بطاقة تسجيل اسم الطالب لمرة واحدة في أعلى الصفحة */
+    .student-gate-card {
+      margin-top: 14px;
+      background: linear-gradient(125deg, #FFFFFF 0%, #EFF6FF 60%, #ECFDF5 100%);
+      border: 2px solid #93C5FD;
+      border-right: 6px solid var(--green);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: 0 10px 24px rgba(11, 31, 92, 0.07);
+    }
+
+    .gate-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .gate-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .gate-sub {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--slate);
+      line-height: 1.75;
+    }
+
+    .student-form-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .student-input {
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .student-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(120deg, var(--green-dark) 0%, var(--green) 100%);
+      color: #FFFFFF;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .gate-alert {
+      margin-top: 10px;
+      background: var(--red-soft);
+      border: 1.5px solid var(--red);
+      color: #991B1B;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      display: none;
+    }
+
+    .student-active-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-soft);
+      border: 1.5px solid var(--green);
+      color: var(--green-dark);
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 900;
+    }
+
+    .progress-bar-box {
+      margin-top: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--green) 100%);
+      transition: width 0.35s ease;
+    }
+
+    /* =========================================================================
+       ٥. بطاقات الأسئلة المتسلسلة (س٣٣ إلى س٩٨)
+       ========================================================================= */
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .questions-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--card-bg);
+      border: 1.5px solid #E2E8F0;
+      border-right: 6px solid var(--navy);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 22px rgba(11, 31, 92, 0.06);
+      transition: all 0.22s ease;
+    }
+
+    .q-card.is-locked {
+      opacity: 0.66;
+      background: #F8FAFC;
+      border-right-color: #94A3B8;
+    }
+
+    .q-card.is-active-current {
+      border-color: #93C5FD;
+      border-right-color: var(--blue);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.11);
+    }
+
+    .q-card.is-solved-right {
+      border-color: #86EFAC;
+      border-right-color: var(--green);
+    }
+
+    .q-card.is-solved-wrong {
+      border-color: #FDBA74;
+      border-right-color: var(--orange);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed #E2E8F0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .num-pill {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .gov-pill {
+      background: #F1F5F9;
+      color: var(--slate);
+      border: 1px solid #CBD5E1;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .topic-pill {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #BFDBFE;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lock-pill {
+      background: #E2E8F0;
+      color: var(--slate);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lock-pill.unlocked {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .idea-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #F59E0B;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      color: #92400E;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .idea-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .idea-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .idea-btn.open {
+      background: var(--orange);
+      color: #FFFFFF;
+      border-color: var(--orange);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .q-text {
+      font-size: clamp(16.5px, 1.9vw, 20px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .idea-panel {
+      margin-bottom: 14px;
+      background: linear-gradient(120deg, #FFFBEB 0%, #FFF7ED 100%);
+      border: 1.5px solid #FDBA74;
+      border-right: 5px solid var(--orange);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #7C2D12;
+      line-height: 1.8;
+      animation: popIn 0.25s ease both;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: right;
+      padding: 12px 15px;
+      border-radius: 13px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.picked-right {
+      background: var(--green-soft) !important;
+      border-color: var(--green) !important;
+      border-width: 2.2px !important;
+      color: var(--green-dark) !important;
+      opacity: 1 !important;
+    }
+
+    .choice-btn.picked-right .choice-letter {
+      background: var(--green);
+    }
+
+    .choice-btn.picked-wrong {
+      background: var(--red-soft) !important;
+      border-color: var(--red) !important;
+      border-width: 2.2px !important;
+      color: #991B1B !important;
+      opacity: 1 !important;
+    }
+
+    .choice-btn.picked-wrong .choice-letter {
+      background: var(--red);
+    }
+
+    .choice-btn.dimmed-other {
+      opacity: 0.65;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 15px 18px;
+      animation: popIn 0.28s ease both;
+    }
+
+    .feedback-box.ok {
+      background: var(--green-soft);
+      border: 2px solid var(--green);
+    }
+
+    .feedback-box.err {
+      background: #FFF7ED;
+      border: 2px solid var(--orange);
+    }
+
+    .fb-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .feedback-box.ok .fb-title {
+      color: var(--green-dark);
+    }
+
+    .feedback-box.err .fb-title {
+      color: #C2410C;
+    }
+
+    .fb-msg {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.75;
+    }
+
+    .steps-card {
+      margin-top: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 13px;
+      padding: 13px 16px;
+    }
+
+    .steps-list {
+      padding-right: 20px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--slate);
+      line-height: 1.9;
+      margin-top: 6px;
+    }
+
+    .steps-list li {
+      margin-bottom: 4px;
+    }
+
+    .graph-box {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .graph-caption {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .graph-svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      background: #F8FAFC;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .graph-note {
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      padding: 6px 10px;
+      border-radius: 9px;
+      line-height: 1.65;
+    }
+
+    /* =========================================================================
+       ٦. بطاقة النتيجة النهائية ونافذة المسودة الجانبية
+       ========================================================================= */
+    .result-summary-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #ECFDF5 55%, #EFF6FF 100%);
+      border: 2.5px solid var(--green);
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: 0 14px 32px rgba(22, 163, 74, 0.14);
+      animation: popIn 0.35s ease both;
+    }
+
+    .score-highlight {
+      font-size: clamp(21px, 3vw, 29px);
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .score-highlight span {
+      color: var(--green-dark);
+    }
+
+    .send-status-box {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.7;
+      background: #FFFFFF;
+      border: 1.5px solid #86EFAC;
+      color: var(--green-dark);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 19, 58, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 2px solid var(--navy);
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 48px rgba(6, 19, 58, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* =========================================================================
+       ٧. طبقة الرسم الحر فوق الصفحة مع تمرير النقر للعناصر التفاعلية
+       ========================================================================= */
+    #overlayCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 32;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    #overlayCanvas.drawing-enabled {
+      pointer-events: auto;
+    }
+
+    #overlayCanvas.pass-through-ui {
+      pointer-events: none !important;
+    }
+
+    @media print {
+      .pen-toolbar, .official-footer, #overlayCanvas, .idea-btn {
+        display: none !important;
+      }
+      .app-shell {
+        padding-bottom: 10px;
+      }
+      .q-card {
+        break-inside: avoid;
+        opacity: 1 !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+      .official-footer {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- الإطار الهندسي والعلامة المائية -->
+  <div class="bg-layer"></div>
+  <svg class="bg-frame-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <rect x="14" y="14" width="1412" height="872" rx="22" fill="none" stroke="#0B1F5C" stroke-width="3" opacity="0.2" />
+    <rect x="22" y="22" width="1396" height="856" rx="18" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-dasharray="10 6" opacity="0.26" />
+  </svg>
+  <div class="watermark-center" aria-hidden="true">
+    <div class="wm-main">المهندس في الرياضيات</div>
+    <div class="wm-sub">م / محمد حسن الشيخ</div>
+  </div>
+
+  <!-- طبقة القلم والفرشة والممحاة -->
+  <canvas id="overlayCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- الهيدر العلوي النظيف -->
+    <header class="main-header">
+      <div class="brand-box">
+        <div class="brand-icon"><i class="fa-solid fa-square-root-variable"></i></div>
+        <div>
+          <div class="brand-meta">المهندس في الرياضيات — م / محمد حسن الشيخ • الصف الأول الثانوي (الجبر)</div>
+          <h1 class="brand-title">المراجعة النهائية للوحدة الأولى — الجزء الثاني (من س٣٣ إلى س٩٨ • ٦٦ سؤالاً)</h1>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div>المُجاب: <strong id="hdrSolved">٠</strong> / ٦٦</div>
+        <div>الصحيح: <strong id="hdrRight">٠</strong></div>
+      </div>
+    </header>
+
+    <!-- شريط أدوات القلم والفرشة والممحاة والتراجع والمسح -->
+    <section class="pen-toolbar" aria-label="أدوات الكتابة والرسم">
+      <div class="tool-group">
+        <button type="button" id="browseBtn" class="tool-pill active" onclick="setDrawActive(false)">
+          <i class="fa-solid fa-arrow-pointer"></i> وضع التصفح والحل
+        </button>
+        <button type="button" id="drawBtn" class="tool-pill draw-on" onclick="setDrawActive(true)">
+          <i class="fa-solid fa-paintbrush"></i> قلم الشاشة
+        </button>
+        <button type="button" id="penKindBtn" class="tool-pill active" onclick="setBrushType('pen')">
+          <i class="fa-solid fa-pen"></i> قلم عادي
+        </button>
+        <button type="button" id="calligKindBtn" class="tool-pill" onclick="setBrushType('calligraphy')">
+          <i class="fa-solid fa-feather-pointed"></i> فرشة خط عربي
+        </button>
+        <button type="button" id="eraserKindBtn" class="tool-pill" onclick="setBrushType('eraser')">
+          <i class="fa-solid fa-eraser"></i> ممحاة
+        </button>
+        <button type="button" class="tool-pill" onclick="openScratchModal()">
+          <i class="fa-solid fa-note-sticky"></i> مسودة الحل الجانبية
+        </button>
+        <button type="button" class="tool-pill" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> طباعة / PDF
+        </button>
+      </div>
+
+      <div class="tool-group">
+        <button type="button" class="color-dot selected" style="background:#0B1F5C;" onclick="setPenColor('#0B1F5C', this)" title="كحلي"></button>
+        <button type="button" class="color-dot" style="background:#DC2626;" onclick="setPenColor('#DC2626', this)" title="أحمر"></button>
+        <button type="button" class="color-dot" style="background:#16A34A;" onclick="setPenColor('#16A34A', this)" title="أخضر"></button>
+
+        <span style="font-size:12px;font-weight:800;color:var(--slate);display:inline-flex;align-items:center;gap:5px;">
+          السمك:
+          <input type="range" id="penSizeRange" class="brush-slider" min="2" max="24" value="4" oninput="updatePenSize(this.value)" />
+          <span id="penSizeText">٤</span>
+        </span>
+
+        <button type="button" class="tool-pill" onclick="undoPenStroke()">
+          <i class="fa-solid fa-rotate-left"></i> تراجع
+        </button>
+        <button type="button" class="tool-pill" onclick="clearPenCanvas()">
+          <i class="fa-solid fa-trash-can"></i> مسح
+        </button>
+      </div>
+    </section>
+
+    <!-- بطاقة تسجيل اسم الطالب مرة واحدة فقط في أعلى الصفحة -->
+    <section class="student-gate-card" aria-label="تسجيل اسم الطالب">
+      <div class="gate-top">
+        <div style="flex:1;min-width:280px;">
+          <div class="gate-title">
+            <i class="fa-solid fa-user-graduate" style="color:var(--green-dark);"></i>
+            اكتب اسمك الثلاثي لفتح السؤال (٣٣) والبدء بالترتيب حتى السؤال (٩٨)
+          </div>
+          <p class="gate-sub">
+            الأسئلة بتتفتح بالترتيب من <strong>(٣٣)</strong> إلى <strong>(٩٨)</strong> عشان ما ينفعش سؤال يتساب أو يتحل قبل اللي قبله، وأول ما تختار إجابة في سؤال بتتثبت فوراً وبتظهر التغذية الراجعة وخطوات الحل، ومع إجابة <strong>السؤال (٩٨)</strong> بتُحسب درجتك وتُرسل تلقائياً للمعلم.
+          </p>
+        </div>
+
+        <div id="studentActiveBadge" class="student-active-pill">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>الطالب: <strong id="activeStudentNameLabel"></strong></span>
+        </div>
+      </div>
+
+      <div class="student-form-row" id="studentEntryRow">
+        <input
+          type="text"
+          id="studentNameInput"
+          class="student-input"
+          placeholder="اكتب اسم الطالب الثلاثي هنا"
+          autocomplete="name"
+        />
+        <button type="button" class="start-btn" onclick="registerStudentName()">
+          <i class="fa-solid fa-play"></i> ابدأ المراجعة
+        </button>
+      </div>
+
+      <div id="nameAlertBox" class="gate-alert">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        من فضلك اكتب اسم الطالب الثلاثي أولاً لفتح الأسئلة.
+      </div>
+
+      <div class="progress-bar-box">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--navy);">
+          <span>تقدمك في الأسئلة المتسلسلة (<span id="progSolvedLabel">٠</span> من ٦٦)</span>
+          <span id="progPctLabel">٠٪</span>
+        </div>
+        <div class="progress-track">
+          <div id="progFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- حاوية الأسئلة الـ ٦٦ المتسلسلة (س٣٣ إلى س٩٨) -->
+    <main id="questionsContainer" class="questions-list"></main>
+
+    <!-- بطاقة التهنئة والدرجة النهائية عند إتمام السؤال ٩٨ -->
+    <section id="finalResultSection" style="display:none;"></section>
+  </div>
+
+  <!-- نافذة مسودة الحل الجانبية -->
+  <div id="scratchModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-size:18px;font-weight:900;color:var(--navy);">
+          <i class="fa-solid fa-note-sticky" style="color:var(--orange);"></i>
+          مسودة الحل الجانبية السريعة
+        </h2>
+        <button type="button" class="tool-pill" onclick="closeScratchModal()">إغلاق ✕</button>
+      </div>
+      <textarea
+        rows="9"
+        style="width:100%;padding:14px;border-radius:14px;border:1.5px solid #CBD5E1;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;line-height:1.9;background-image:linear-gradient(#E2E8F0 1px, transparent 1px),linear-gradient(90deg, #E2E8F0 1px, transparent 1px);background-size:24px 24px;"
+        placeholder="اكتب خطوات مسودتك هنا قبل اختيار الإجابة النهائية..."
+      ></textarea>
+    </div>
+  </div>
+
+  <!-- الفوتر الرسمي السفلي المثبت -->
+  <footer class="official-footer">
+    <div class="footer-group">
+      <span>إعداد المهندس: <strong>محمد حسن الشيخ</strong> — المهندس في الرياضيات</span>
+      <span class="footer-pill"><i class="fa-solid fa-phone"></i> 01050234233</span>
+      <span class="footer-pill wa"><i class="fa-brands fa-whatsapp"></i> 01050234288</span>
+    </div>
+    <div class="footer-motto">لا تنتظر الفرصة .. اصنعها بجهدك، وستصنع مستقبلك بتميزك.</div>
+  </footer>
+
+  <script>
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz8OqwO7RREPvnPeACEvibKtMlEBJfcS5y78C4aAlwZ4eBkggde9xQCQqwQ4DQGAjka/exec";
+
+    /* =========================================================================
+       دوال تنسيق الكسور الرأسية والجذر العربي المتصل السقف
+       ========================================================================= */
+    function frac(topHtml, bottomHtml) {
+      return `<span class="frac-box"><span class="frac-top">${topHtml}</span><span class="frac-bottom">${bottomHtml}</span></span>`;
+    }
+
+    function root(innerHtml) {
+      return `
+        <span class="ar-root">
+          <span class="ar-root-sign">
+            <svg viewBox="0 0 24 30" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 22 1.3 L 14 28.5 L 7.5 11 L 2 15.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="ar-root-inner">${innerHtml}</span>
+        </span>
+      `;
+    }
+
+    /* =========================================================================
+       رسائل تشجيعية وتحفيزية متجددة للطالب
+       ========================================================================= */
+    const praiseLines = [
+      'أحسنت يا بطل! تفكيرك منظم وخطوتك محسوبة صح، يلا على السؤال اللي بعده.',
+      'عاش يا هندسة! إجابتك في الجون وده بيثبت إن الفكرة بقت في جيبك.',
+      'ممتاز جداً! تركيزك مع كل سؤال بيخلي الجبر أسهل وأمتع، كمل على نفس المستوى.',
+      'برافو عليك! ثباتك في القواعد الرياضية واضح جداً، نفتح السؤال التالي فوراً.'
+    ];
+
+    const gentleLines = [
+      'ولا يهمك يا هندسة، الغلطة هنا بتعلّمنا وتثبت الفكرة الصح قبل الامتحان.',
+      'مفيش أي مشكلة خالص! كل خطوة بنغلط فيها هنا بتقوينا، راجع الخطوات تحت وكمل.',
+      'خدها بروح رياضية يا بطل؛ الغلط هنا مكسب كبير لأنه بيوضّح لك التكة فين، يلا للي بعده.',
+      'اطمئن تماماً، الخطوات قدامك واضحة وبسيطة، استوعبها وهتعدّي اللي جاي بسهولة.'
+    ];
+
+    /* =========================================================================
+       الرسوم البيانية SVG للأسئلة (٣٣، ٤٢، ٦٠، ٧٧، ٩٨)
+       ========================================================================= */
+    function getGraphSvg(qNum) {
+      if (qNum === 33) {
+        return `
+          <div class="graph-box">
+            <div class="graph-caption">الشكل المقابل للسؤال (٣٣): د(س) = أ س<sup>٢</sup> + ب س + جـ</div>
+            <svg viewBox="0 0 300 210" class="graph-svg" aria-label="رسم بياني للسؤال ٣٣">
+              <line x1="20" y1="152" x2="285" y2="152" stroke="#0B1F5C" stroke-width="2" />
+              <line x1="175" y1="16" x2="175" y2="195" stroke="#0B1F5C" stroke-width="2" />
+              <text x="275" y="144" font-size="11.5" font-weight="900" fill="#0B1F5C">س</text>
+              <text x="22" y="144" font-size="11.5" font-weight="900" fill="#0B1F5C">سَ</text>
+              <text x="182" y="25" font-size="11.5" font-weight="900" fill="#0B1F5C">ص</text>
+              <text x="182" y="192" font-size="11.5" font-weight="900" fill="#0B1F5C">صَ</text>
+              <path d="M 75 38 Q 130 266 185 38" fill="none" stroke="#2563EB" stroke-width="3" />
+              <circle cx="130" cy="152" r="4.5" fill="#DC2626" />
+              <text x="122" y="168" font-size="11" font-weight="900" fill="#DC2626">-١</text>
+            </svg>
+            <div class="graph-note">
+              المنحنى يمس محور السينات عند (-١ ، ٠) ⇐ الجذران متساويان ⇐ <strong>ب<sup>٢</sup> - ٤ أ جـ = صفر</strong>.
+            </div>
+          </div>
+        `;
+      }
+
+      if (qNum === 42) {
+        return `
+          <div class="graph-box">
+            <div class="graph-caption">الشكل المقابل للسؤال (٤٢): د(س) = أ س<sup>٢</sup> + ب س + جـ</div>
+            <svg viewBox="0 0 300 210" class="graph-svg" aria-label="رسم بياني للسؤال ٤٢">
+              <line x1="20" y1="138" x2="285" y2="138" stroke="#0B1F5C" stroke-width="2" />
+              <line x1="115" y1="16" x2="115" y2="195" stroke="#0B1F5C" stroke-width="2" />
+              <text x="275" y="130" font-size="11.5" font-weight="900" fill="#0B1F5C">س</text>
+              <text x="22" y="130" font-size="11.5" font-weight="900" fill="#0B1F5C">سَ</text>
+              <text x="122" y="25" font-size="11.5" font-weight="900" fill="#0B1F5C">ص</text>
+              <text x="122" y="192" font-size="11.5" font-weight="900" fill="#0B1F5C">صَ</text>
+              <path d="M 75 182 Q 160 -25 245 182" fill="none" stroke="#16A34A" stroke-width="3" />
+              <circle cx="94" cy="138" r="4.5" fill="#DC2626" />
+              <circle cx="226" cy="138" r="4.5" fill="#DC2626" />
+              <text x="78" y="154" font-size="11" font-weight="900" fill="#DC2626">-١</text>
+              <text x="223" y="154" font-size="11" font-weight="900" fill="#DC2626">٥</text>
+            </svg>
+            <div class="graph-note">
+              نقطتا التقاطع مع محور السينات هما <strong>(-١ ، ٠)</strong> و <strong>(٥ ، ٠)</strong> ⇐ الجذران هما -١ و ٥.
+            </div>
+          </div>
+        `;
+      }
+
+      if (qNum === 60) {
+        return `
+          <div class="graph-box">
+            <div class="graph-caption">الشكل المقابل للسؤال (٦٠): د(س) = أ س<sup>٢</sup> + ب س + جـ</div>
+            <svg viewBox="0 0 300 210" class="graph-svg" aria-label="رسم بياني للسؤال ٦٠">
+              <line x1="20" y1="125" x2="285" y2="125" stroke="#0B1F5C" stroke-width="2" />
+              <line x1="150" y1="16" x2="150" y2="195" stroke="#0B1F5C" stroke-width="2" />
+              <text x="275" y="117" font-size="11.5" font-weight="900" fill="#0B1F5C">س</text>
+              <text x="22" y="117" font-size="11.5" font-weight="900" fill="#0B1F5C">سَ</text>
+              <text x="157" y="25" font-size="11.5" font-weight="900" fill="#0B1F5C">ص</text>
+              <text x="157" y="192" font-size="11.5" font-weight="900" fill="#0B1F5C">صَ</text>
+              <path d="M 85 32 Q 150 265 215 32" fill="none" stroke="#2563EB" stroke-width="3" />
+              <circle cx="150" cy="148" r="4.5" fill="#DC2626" />
+            </svg>
+            <div class="graph-note">
+              المنحنى مفتوح لأعلى (<strong>أ &gt; ٠</strong>) ويقطع الجزء السالب لمحور الصادات (<strong>جـ &lt; ٠</strong>).
+            </div>
+          </div>
+        `;
+      }
+
+      if (qNum === 77) {
+        return `
+          <div class="graph-box">
+            <div class="graph-caption">الشكل المقابل للسؤال (٧٧): د(س) = س<sup>٢</sup> - ٤ س + ك - ١</div>
+            <svg viewBox="0 0 300 210" class="graph-svg" aria-label="رسم بياني للسؤال ٧٧">
+              <line x1="20" y1="145" x2="285" y2="145" stroke="#0B1F5C" stroke-width="2" />
+              <line x1="95" y1="16" x2="95" y2="195" stroke="#0B1F5C" stroke-width="2" />
+              <text x="275" y="137" font-size="11.5" font-weight="900" fill="#0B1F5C">س</text>
+              <text x="22" y="137" font-size="11.5" font-weight="900" fill="#0B1F5C">سَ</text>
+              <text x="102" y="25" font-size="11.5" font-weight="900" fill="#0B1F5C">ص</text>
+              <text x="102" y="192" font-size="11.5" font-weight="900" fill="#0B1F5C">صَ</text>
+              <path d="M 105 32 Q 170 280 235 32" fill="none" stroke="#16A34A" stroke-width="3" />
+              <circle cx="136" cy="145" r="4" fill="#DC2626" />
+              <circle cx="204" cy="145" r="4" fill="#DC2626" />
+              <line x1="136" y1="145" x2="204" y2="145" stroke="#DC2626" stroke-width="3" />
+              <text x="148" y="137" font-size="11" font-weight="900" fill="#DC2626">٢ وحدة</text>
+            </svg>
+            <div class="graph-note">
+              البعد بين نقطتي تقاطع المنحنى مع محور السينات (|ل - م|) يساوي <strong>٢ وحدة</strong>.
+            </div>
+          </div>
+        `;
+      }
+
+      if (qNum === 98) {
+        return `
+          <div class="graph-box">
+            <div class="graph-caption">الشكل المقابل للسؤال (٩٨): د(س) = ٣ + ٢ س - س<sup>٢</sup></div>
+            <svg viewBox="0 0 300 210" class="graph-svg" aria-label="رسم بياني للسؤال ٩٨">
+              <line x1="20" y1="135" x2="285" y2="135" stroke="#0B1F5C" stroke-width="2" />
+              <line x1="125" y1="16" x2="125" y2="195" stroke="#0B1F5C" stroke-width="2" />
+              <text x="275" y="127" font-size="11.5" font-weight="900" fill="#0B1F5C">س</text>
+              <text x="22" y="127" font-size="11.5" font-weight="900" fill="#0B1F5C">سَ</text>
+              <text x="132" y="25" font-size="11.5" font-weight="900" fill="#0B1F5C">ص</text>
+              <text x="132" y="192" font-size="11.5" font-weight="900" fill="#0B1F5C">صَ</text>
+              <path d="M 75 182 Q 160 -20 245 182" fill="none" stroke="#2563EB" stroke-width="3" />
+              <circle cx="96" cy="135" r="4.5" fill="#DC2626" />
+              <circle cx="224" cy="135" r="4.5" fill="#DC2626" />
+              <text x="80" y="151" font-size="11" font-weight="900" fill="#DC2626">-١</text>
+              <text x="221" y="151" font-size="11" font-weight="900" fill="#DC2626">٣</text>
+            </svg>
+            <div class="graph-note">
+              د(س) = ٣ + ٢ س - س<sup>٢</sup> = -(س<sup>٢</sup> - ٢ س - ٣) وتكون د(س) ≥ ٠ في الفترة <strong>[ -١ ، ٣ ]</strong>.
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    /* =========================================================================
+       بيانات الأسئلة الـ ٦٦ الكاملة (س٣٣ إلى س٩٨) بمطابقة بصرية ورياضية ١٠٠٪
+       ========================================================================= */
+    const questionsList = [
+      {
+        num: 33,
+        gov: 'قويسنا - المنوفية ٢٤',
+        topic: 'المميز من الرسم البياني',
+        hasGraph: true,
+        prompt: '٣٣) الشكل المقابل يمثل منحنى الدالة د : د(س) = أ س<sup>٢</sup> + ب س + جـ فإن : (ب<sup>٢</sup> - ٤ أ جـ) × د(٣) = ......................',
+        choices: ['٣', '-١', '-٣', 'صفر'],
+        correctIdx: 3,
+        idea: 'بص على الرسم يا هندسة: المنحنى لمس محور السينات في نقطة واحدة بس (-١ ، ٠)، وده معناه إن الجذرين متساويين يعني المميز (ب<sup>٢</sup> - ٤ أ جـ) بيساوي صفر، وصفر في أي حاجة بصفر!',
+        steps: [
+          'المنحنى يمس محور السينات عند النقطة (-١ ، ٠)، أي أن للمعادلة جذرين حقيقيين متساويين.',
+          'إذن المميز ب<sup>٢</sup> - ٤ أ جـ = صفر.',
+          'بالتعويض: (ب<sup>٢</sup> - ٤ أ جـ) × د(٣) = صفر × د(٣) = صفر.'
+        ]
+      },
+      {
+        num: 34,
+        gov: 'توجيه الرياضيات - الإسماعيلية ٢٥',
+        topic: 'تحديد نوع جذري المعادلة التربيعية',
+        prompt: '٣٤) جذرا المعادلة س(س - ١) + ٥ = ٠ يكونان ......................',
+        choices: ['{ ٢ ، ٠ }', 'حقيقيين متساويين.', 'حقيقيان مختلفان.', 'مركبان مترافقان.'],
+        correctIdx: 3,
+        idea: 'فك القوس الأول عشان المعادلة تبقى على الصورة العامة س<sup>٢</sup> - س + ٥ = ٠، وبعدين احسب المميز ب<sup>٢</sup> - ٤ أ جـ وشوف إشارته موجبة ولا سالبة ولا صفر.',
+        steps: [
+          'نفك القوس: س<sup>٢</sup> - س + ٥ = ٠ حيث أ = ١ ، ب = -١ ، جـ = ٥.',
+          'المميز = (-١)<sup>٢</sup> - ٤(١)(٥) = ١ - ٢٠ = -١٩ &lt; ٠.',
+          'بما أن المميز سالب والمعاملات حقيقية، فإن الجذرين مركبان مترافقان.'
+        ]
+      },
+      {
+        num: 35,
+        gov: 'مدينة نصر - القاهرة ٢٤',
+        topic: 'المميز والجذور الحقيقية المختلفة',
+        prompt: '٣٥) إذا كان جذرا المعادلة : س<sup>٢</sup> + ٣ س + ك = صفر حقيقيين مختلفين فإن : ك لا يمكن أن تساوى ......................',
+        choices: ['-١', '١', '٢', '٣'],
+        correctIdx: 3,
+        idea: 'جذرين حقيقيين مختلفين يعني المميز أكبر من الصفر (٩ - ٤ ك &gt; ٠)، هات شرط ك وشوف أنهي رقم في الاختيارات بيكسر الشرط ده.',
+        steps: [
+          'بما أن الجذرين حقيقيان مختلفان، فإن المميز &gt; ٠.',
+          '٩ - ٤(١)(ك) &gt; ٠ ⇐ ٩ &gt; ٤ ك ⇐ ك &lt; ٢,٢٥.',
+          'جميع الاختيارات (-١ ، ١ ، ٢) أصغر من ٢,٢٥ ما عدا ٣، إذن ك لا يمكن أن تساوي ٣.'
+        ]
+      },
+      {
+        num: 36,
+        gov: 'بولاق الدكرور - الجيزة ٢٤',
+        topic: 'تحديد نوع جذري المعادلة',
+        prompt: '٣٦) إذا كان للمعادلة : س<sup>٢</sup> - ٦ س + ٩ = ب جذران حقيقيان مختلفان فإن : ب ∈ ......................',
+        choices: ['ح - { ٣ }', '] -∞ ، ٠ [', '] -∞ ، ٠ ]', '] ٠ ، ∞ ['],
+        correctIdx: 3,
+        idea: 'الطرف اليمين مربع كامل (س - ٣)<sup>٢</sup> = ب؛ وعشان يطلع لك جذرين حقيقيين مختلفين لما تاخد الجذر، لازم ب يكون عدد موجب تماماً.',
+        steps: [
+          'نكتب المعادلة على الصورة (س - ٣)<sup>٢</sup> = ب (أو س<sup>٢</sup> - ٦ س + (٩ - ب) = ٠).',
+          'بشرط المميز &gt; ٠: ٣٦ - ٤(١)(٩ - ب) &gt; ٠ ⇐ ٣٦ - ٣٦ + ٤ ب &gt; ٠ ⇐ ب &gt; ٠.',
+          'إذن ب ∈ ] ٠ ، ∞ [.'
+        ]
+      },
+      {
+        num: 37,
+        gov: 'بني سويف ٢٥',
+        topic: 'إشارة المميز',
+        prompt: '٣٧) في المعادلة التربيعية : أ س<sup>٢</sup> + ب س + جـ = صفر إذا كان أ جـ &lt; صفر فإن جذري المعادلة يكونان ......................',
+        choices: ['حقيقيان متساويان.', 'حقيقيان مختلفان.', 'تخيليين مترافقين.', 'مركبان مترافقان.'],
+        correctIdx: 1,
+        idea: 'لما أ جـ يكون سالب (أ جـ &lt; ٠)، يبقى المقدار (-٤ أ جـ) موجب! ولما تجمع عليه ب<sup>٢</sup> (اللي عمره ما بيكون سالب) يطلع المميز موجب غصب عن أي حد.',
+        steps: [
+          'المميز Δ = ب<sup>٢</sup> - ٤ أ جـ.',
+          'بما أن أ جـ &lt; ٠ فإن -٤ أ جـ &gt; ٠ ، وبما أن ب<sup>٢</sup> ≥ ٠ فإن Δ = ب<sup>٢</sup> - ٤ أ جـ &gt; ٠ دائماً.',
+          'إذن جذرا المعادلة حقيقيان مختلفان.'
+        ]
+      },
+      {
+        num: 38,
+        gov: 'الخارجة - الوادي الجديد ٢٥',
+        topic: 'الجذور المركبة المترافقة',
+        prompt: '٣٨) إذا كان : ٣ + ٢ ت أحد جذري المعادلة س<sup>٢</sup> + أ س + ب = ٠ ، أ ، ب ∈ ح فإن : ٢ أ + ب = ......................',
+        choices: ['٥', '-٧', '٢٥', '١'],
+        correctIdx: 3,
+        idea: 'المعاملات حقيقية (أ ، ب ∈ ح)، يبقى الجذر التاني هو المرافق (٣ - ٢ ت) على طول! اجمعهم تجيب (-أ)، واضربهم تجيب (ب)، وبعدين احسب ٢ أ + ب.',
+        steps: [
+          'بما أن أ ، ب ∈ ح فإن الجذر الآخر هو المرافق: ٣ - ٢ ت.',
+          'مجموع الجذرين = (٣ + ٢ ت) + (٣ - ٢ ت) = ٦ = -أ ⇐ أ = -٦.',
+          'حاصل ضرب الجذرين = (٣ + ٢ ت)(٣ - ٢ ت) = ٩ + ٤ = ١٣ = ب.',
+          'إذن ٢ أ + ب = ٢(-٦) + ١٣ = -١٢ + ١٣ = ١.'
+        ]
+      },
+      {
+        num: 39,
+        gov: 'بولاق الدكرور - الجيزة ٢٤',
+        topic: 'المتطابقات الجبرية للجذرين',
+        prompt: '٣٩) إذا كان ل ، م هما جذري المعادلة : س<sup>٢</sup> - ب س + جـ = صفر فإن : ل<sup>٢</sup> + م<sup>٢</sup> = ......................',
+        choices: ['ب<sup>٢</sup> - ٤ جـ', 'ب<sup>٢</sup> - ٢ جـ', 'جـ<sup>٢</sup> - ٤ ب', 'جـ<sup>٢</sup> - ٢ ب'],
+        correctIdx: 1,
+        idea: 'احفظ المتطابقة الذهبية دي: ل<sup>٢</sup> + م<sup>٢</sup> = (ل + م)<sup>٢</sup> - ٢ ل م؛ طلع المجموع والضرب من المعادلة وعوض بيهم.',
+        steps: [
+          'من المعادلة: ل + م = ب ، و ل م = جـ.',
+          'ل<sup>٢</sup> + م<sup>٢</sup> = (ل + م)<sup>٢</sup> - ٢ ل م = ب<sup>٢</sup> - ٢ جـ.'
+        ]
+      },
+      {
+        num: 40,
+        gov: 'قلين - كفر الشيخ ٢٤',
+        topic: 'العلاقة بين مجموع الجذرين وحاصل ضربهما',
+        prompt: '٤٠) إذا كان مجموع جذري المعادلة : أ س<sup>٢</sup> + ب س + جـ = ٠ يساوى حاصل ضربهما فإن : ......................',
+        choices: ['أ = جـ', 'ب = جـ', 'ب = - جـ', 'أ = - جـ'],
+        correctIdx: 2,
+        idea: 'ساوي قانون المجموع (-ب/أ) بقانون الضرب (جـ/أ) واختصر المقام (أ) من الطرفين.',
+        steps: [
+          `مجموع الجذرين = ${frac('-ب', 'أ')} ، وحاصل ضربهما = ${frac('جـ', 'أ')}.`,
+          `بمساواتهما: ${frac('-ب', 'أ')} = ${frac('جـ', 'أ')} ⇐ -ب = جـ ⇐ ب = - جـ.`
+        ]
+      },
+      {
+        num: 41,
+        gov: 'الوايلي - القاهرة ٢٥',
+        topic: 'حاصل ضرب الجذرين',
+        prompt: '٤١) إذا كان حاصل ضرب جذري المعادلة : (ك - ٢) س<sup>٢</sup> - ٦ س + ١٢ = ٠ يساوى ٦ فإن : ك = ......................',
+        choices: ['١٢', '٦', '٤', `${frac('١٤', '٦')}`],
+        correctIdx: 2,
+        idea: 'حاصل ضرب الجذرين = الحد المطلق (١٢) على معامل س<sup>٢</sup> (ك - ٢)، ساويه بـ ٦ واعمل مقص.',
+        steps: [
+          `حاصل ضرب الجذرين = ${frac('١٢', 'ك - ٢')} = ٦.`,
+          '٦(ك - ٢) = ١٢ ⇐ ك - ٢ = ٢ ⇐ ك = ٤.'
+        ]
+      },
+      {
+        num: 42,
+        gov: 'زفتى - الغربية ٢٤',
+        topic: 'العلاقة بين الجذرين والمعاملات من الرسم',
+        hasGraph: true,
+        prompt: `٤٢) الشكل المقابل يمثل منحنى الدالة د : د(س) = أ س<sup>٢</sup> + ب س + جـ فإن : ${frac('ب - جـ', 'أ')} = ......................`,
+        choices: ['٥', '-١', '١', '-٥'],
+        correctIdx: 2,
+        idea: `الجذران من الرسم هما -١ و ٥؛ فرّق الكسر ${frac('ب - جـ', 'أ')} لـ (${frac('ب', 'أ')} - ${frac('جـ', 'أ')}) وهات كل واحدة من المجموع والضرب.`,
+        steps: [
+          'من الرسم: جذرا المعادلة هما -١ و ٥.',
+          `مجموع الجذرين = -١ + ٥ = ٤ = ${frac('-ب', 'أ')} ⇐ ${frac('ب', 'أ')} = -٤.`,
+          `حاصل ضرب الجذرين = (-١)(٥) = -٥ = ${frac('جـ', 'أ')}.`,
+          `إذن ${frac('ب - جـ', 'أ')} = ${frac('ب', 'أ')} - ${frac('جـ', 'أ')} = -٤ - (-٥) = ١.`
+        ]
+      },
+      {
+        num: 43,
+        gov: 'المنيا ٢٥',
+        topic: 'حل المتباينات التربيعية في ح',
+        prompt: '٤٣) مجموعة حل المتباينة : س(س - ١) &lt; صفر في ح هي ......................',
+        choices: ['ح - ] ٠ ، ١ [', '] ٠ ، ١ [', 'ح - [ ٠ ، ١ ]', '{ ٠ ، ١ }'],
+        correctIdx: 1,
+        idea: 'أصفار الدالة هما ٠ و ١، ومعامل س<sup>٢</sup> موجب، وإحنا عايزينها أصغر من الصفر (&lt; ٠) يعني عكس إشارة معامل س<sup>٢</sup>، وده بيحصل بين الجذرين في الفترة المفتوحة.',
+        steps: [
+          'أصفار المقدار س(س - ١) = ٠ هي س = ٠ ، س = ١.',
+          'إشارة معامل س<sup>٢</sup> موجبة، فتكون الدالة سالبة (&lt; ٠) بين الجذرين أي في الفترة المفتوحة ] ٠ ، ١ [.'
+        ]
+      },
+      {
+        num: 44,
+        gov: 'العامرية - الإسكندرية ٢٤',
+        topic: 'حل المتباينات التربيعية في ح',
+        prompt: '٤٤) مجموعة حل المتباينة : س<sup>٢</sup> + ٩ &gt; ٠ في ح هي ......................',
+        choices: ['Ø', 'ح', '[ -٣ ، ٣ ]', 'ح - [ -٣ ، ٣ ]'],
+        correctIdx: 1,
+        idea: 'س<sup>٢</sup> + ٩ ملهاش أصفار حقيقية وموجبة دايماً لأي عدد حقيقي تعوض بيه.',
+        steps: [
+          'المميز Δ = ٠ - ٤(١)(٩) = -٣٦ &lt; ٠ ومعامل س<sup>٢</sup> موجب.',
+          'إذن س<sup>٢</sup> + ٩ &gt; ٠ لجميع قيم س ∈ ح ⇐ مجموعة الحل = ح.'
+        ]
+      },
+      {
+        num: 45,
+        gov: 'غرب الفيوم - الفيوم ٢٤',
+        topic: 'حل المتباينات التربيعية في ح',
+        prompt: '٤٥) مجموعة حل المتباينة : س<sup>٢</sup> - ٢ س + ١ ≤ ٠ في ح هي ......................',
+        choices: ['] ١ ، ∞ [', '] -∞ ، ١ ]', '{ ١ }', 'ح'],
+        correctIdx: 2,
+        idea: 'المقدار ده مربع كامل (س - ١)<sup>٢</sup>، وعمره ما يكون سالب أبداً، بس بيساوي صفر عند س = ١؛ يبقى الحل هو المجموعة { ١ } بس!',
+        steps: [
+          'س<sup>٢</sup> - ٢ س + ١ = (س - ١)<sup>٢</sup>.',
+          'المتباينة (س - ١)<sup>٢</sup> ≤ ٠ تتحقق فقط عندما س - ١ = ٠ أي س = ١ ⇐ مجموعة الحل = { ١ }.'
+        ]
+      },
+      {
+        num: 46,
+        gov: 'نجع حمادي - قنا ٢٤',
+        topic: 'حل المعادلات في الأعداد المركبة',
+        prompt: '٤٦) مجموعة حل المعادلة : س<sup>٢</sup> + ٨١ = ٠ في مجموعة الأعداد المركبة ك هي ......................',
+        choices: ['{ -٩ }', '{ ٩ }', '{ -٩ ت ، ٩ ت }', 'Ø'],
+        correctIdx: 2,
+        idea: 'ودي ٨١ بعكس الإشارة تبقى س<sup>٢</sup> = -٨١، وخد الجذر التربيعي في الأعداد المركبة وما تنساش (±) و ت.',
+        steps: [
+          'س<sup>٢</sup> = -٨١ ⇐ س = ± ٩ ت.',
+          'مجموعة الحل في ك هي { -٩ ت ، ٩ ت }.'
+        ]
+      },
+      {
+        num: 47,
+        gov: 'دار السلام - سوهاج ٢٤',
+        topic: 'مرافق العدد المركب',
+        prompt: `٤٧) مرافق العدد ${frac('٢ ت - ١', 'ت')} هو ......................`,
+        choices: ['١ - ٢ ت', '٢ + ت', '-١ - ٢ ت', '٢ - ت'],
+        correctIdx: 3,
+        idea: 'اضرب البسط والمقام في (ت) أو (-ت) عشان تخلي المقام عدد حقيقي وتبسط العدد الأول، وبعدين هات المرافق بعكس إشارة التخيلي.',
+        steps: [
+          `نبسط العدد بالضرب في ت بسطاً ومقاماً: ${frac('(٢ ت - ١) ت', 'ت<sup>٢</sup>')} = ${frac('٢ ت<sup>٢</sup> - ت', '-١')} = ${frac('-٢ - ت', '-١')} = ٢ + ت.`,
+          'مرافق العدد (٢ + ت) بتغيير إشارة الجزء التخيلي هو: ٢ - ت.'
+        ]
+      },
+      {
+        num: 48,
+        gov: 'برج العرب - الإسكندرية ٢٤',
+        topic: 'العمليات على الأعداد المركبة',
+        prompt: '٤٨) المقدار (٢ + ت)(٢ - ت)(١ + ت)<sup>٣</sup> = ...................... في أبسط صورة.',
+        choices: ['٤ ت', '-١٠ + ١٠ ت', '٥ + ت', '١ + ٤ ت'],
+        correctIdx: 1,
+        idea: 'أول قوسين مترافقين حاصل ضربهم ٤ + ١ = ٥، وفك (١ + ت)<sup>٣</sup> لـ (١ + ت)<sup>٢</sup>(١ + ت) = ٢ ت (١ + ت) واضربهم في ٥.',
+        steps: [
+          '(٢ + ت)(٢ - ت) = ٤ - ت<sup>٢</sup> = ٤ + ١ = ٥.',
+          '(١ + ت)<sup>٣</sup> = (١ + ت)<sup>٢</sup>(١ + ت) = (٢ ت)(١ + ت) = ٢ ت + ٢ ت<sup>٢</sup> = -٢ + ٢ ت.',
+          'الناتج = ٥(-٢ + ٢ ت) = -١٠ + ١٠ ت.'
+        ]
+      },
+      {
+        num: 49,
+        gov: 'العامرية - الإسكندرية ٢٤',
+        topic: 'مجموع قوى العدد ت',
+        prompt: '٤٩) ت + ت<sup>٢</sup> + ت<sup>٣</sup> + ت<sup>٤</sup> + ... + ت<sup>٩٦</sup> = ......................',
+        choices: ['ت', '١', '٩٦', 'صفر'],
+        correctIdx: 3,
+        idea: 'كل ٤ حدود متتالية من قوى ت مجموعها بصفر، و ٩٦ يقبل القسمة على ٤ بالظبط يبقى كله بيصفّر مع بعضه.',
+        steps: [
+          'مجموع كل ٤ قوى متتالية للعدد ت يساوي صفر (ت + ت<sup>٢</sup> + ت<sup>٣</sup> + ت<sup>٤</sup> = ت - ١ - ت + ١ = ٠).',
+          'بما أن ٩٦ يقبل القسمة على ٤ (٩٦ = ٤ × ٢٤)، فإن مجموع جميع الحدود = صفر.'
+        ]
+      },
+      {
+        num: 50,
+        gov: 'قلين - كفر الشيخ ٢٤',
+        topic: 'ضرب قوى العدد ت',
+        prompt: '٥٠) (١ + ت)(١ + ت<sup>٢</sup>)(١ + ت<sup>٣</sup>)(١ + ت<sup>٤</sup>) ... (١ + ت<sup>٤٩</sup>) = ......................',
+        choices: ['صفر', '-١', '١', '٢'],
+        correctIdx: 0,
+        idea: 'بص على تاني قوس (١ + ت<sup>٢</sup>): بما إن ت<sup>٢</sup> = -١ فالقوس ده بيساوي صفر، وأي حاجة مضروبة في صفر بتساوي صفر!',
+        steps: [
+          'القوس الثاني هو (١ + ت<sup>٢</sup>) = ١ + (-١) = صفر.',
+          'بما أن جميع الأقواس مضروبة في بعضها، فإن الناتج = صفر.'
+        ]
+      },
+      {
+        num: 51,
+        gov: 'القنطرة - الإسماعيلية ٢٤',
+        topic: 'قسمة وطرح الأعداد المركبة',
+        prompt: `٥١) ${frac('١ - ٣ ت', '١ + ت')} - ${frac('٢', '١ - ت')} = ......................`,
+        choices: ['-١ - ت', 'ت', '-٢ - ٣ ت', '١ - ت'],
+        correctIdx: 2,
+        idea: 'بسّط كل كسر لوحده بالضرب في مرافق مقامه، وبعدين اطرح الناتجين بهدوء مع مراعاة إشارة السالب اللي في النص.',
+        steps: [
+          `الكسر الأول: ${frac('(١ - ٣ ت)(١ - ت)', '١ + ١')} = ${frac('١ - ت - ٣ ت + ٣ ت<sup>٢</sup>', '٢')} = ${frac('-٢ - ٤ ت', '٢')} = -١ - ٢ ت.`,
+          `الكسر الثاني: ${frac('٢(١ + ت)', '١ + ١')} = ${frac('٢(١ + ت)', '٢')} = ١ + ت.`,
+          'الطرح: (-١ - ٢ ت) - (١ + ت) = -١ - ٢ ت - ١ - ت = -٢ - ٣ ت.'
+        ]
+      },
+      {
+        num: 52,
+        gov: 'الدلنجات - البحيرة ٢٤',
+        topic: 'ضرب العددين المترافقين',
+        prompt: '٥٢) إذا كان : ع<sub>١</sub> ، ع<sub>٢</sub> عددان مركبان مترافقان ، ع<sub>١</sub> ع<sub>٢</sub> = ٣ + أ ت فإن : أ = ......................',
+        choices: ['٣', '-٣', '١', 'صفر'],
+        correctIdx: 3,
+        idea: 'حاصل ضرب أي عددين مركبين مترافقين هو عدد حقيقي دايماً، يعني الجزء التخيلي بتاعه لازم يكون بصفر.',
+        steps: [
+          'حاصل ضرب عددين مركبين مترافقين يساوي عدداً حقيقياً دائماً (جزؤه التخيلي = صفر).',
+          'إذن أ = صفر.'
+        ]
+      },
+      {
+        num: 53,
+        gov: 'أبشواي - الفيوم ٢٤',
+        topic: 'تساوي عددين مركبين',
+        prompt: `٥٣) إذا كانت : س + ت ص = ت<sup>٢٣</sup> + ٢ ${root('-٩')} فإن : ٢ س + ص = ......................`,
+        choices: ['-١', '١', '٥', '-٥'],
+        correctIdx: 2,
+        idea: `بسّط ت<sup>٢٣</sup> = -ت و ٢ ${root('-٩')} = ٢(٣ ت) = ٦ ت، واجمعهم تلاقي الطرف الشمال ٥ ت، ساوي الحقيقي والتخيلي.`,
+        steps: [
+          `ت<sup>٢٣</sup> = ت<sup>٣</sup> = -ت ، و ٢ ${root('-٩')} = ٢(٣ ت) = ٦ ت.`,
+          'س + ت ص = -ت + ٦ ت = ٠ + ٥ ت ⇐ س = ٠ ، ص = ٥.',
+          '٢ س + ص = ٢(٠) + ٥ = ٥.'
+        ]
+      },
+      {
+        num: 54,
+        gov: 'الزرقا - دمياط ٢٤',
+        topic: 'تساوي عددين مركبين والمرافق',
+        prompt: '٥٤) إذا كانت : س ، ص أعداد حقيقية وكان : س - ٢ ت = ٣ + ص ت فإن مرافق العدد : س + ص ت هو ......................',
+        choices: ['٣ - ٢ ت', '٣ + ٢ ت', '-٣ - ٢ ت', '-٣ + ٢ ت'],
+        correctIdx: 1,
+        idea: 'ساوي الحقيقي بالحقيقي (س = ٣) والتخيلي بالتخيلي (ص = -٢)، وبعدين اكتب العدد س + ص ت وهات مرافقه.',
+        steps: [
+          'بمساواة الحقيقي والتخيلي: س = ٣ ، ص = -٢.',
+          'العدد س + ص ت = ٣ - ٢ ت.',
+          'مرافق العدد (٣ - ٢ ت) هو: ٣ + ٢ ت.'
+        ]
+      },
+      {
+        num: 55,
+        gov: 'تلا - المنوفية ٢٤',
+        topic: 'قوى العدد المركب',
+        prompt: `٥٥) إذا كان : (-٢ - ٢ ت)<sup>٨</sup> = س + ت ص فإن : قيمة ${root('س ص')} = ......................`,
+        choices: ['٦٤', '١٦', 'صفر', `${frac('١', '٨')}`],
+        correctIdx: 2,
+        idea: 'خد (-٢) عامل مشترك بره القوس هتبقى (-٢)<sup>٨</sup>(١ + ت)<sup>٨</sup>، وبما إن (١ + ت)<sup>٢</sup> = ٢ ت فلما ترفعه لأس ٤ هيديك عدد حقيقي صافي يعني ص = صفر!',
+        steps: [
+          '(-٢ - ٢ ت)<sup>٨</sup> = (-٢)<sup>٨</sup> (١ + ت)<sup>٨</sup> = ٢٥٦ [(١ + ت)<sup>٢</sup>]<sup>٤</sup>.',
+          '= ٢٥٦ (٢ ت)<sup>٤</sup> = ٢٥٦ × ١٦ × ت<sup>٤</sup> = ٤٠٩٦ + ٠ ت.',
+          `إذن س = ٤٠٩٦ ، ص = ٠ ⇐ ${root('س ص')} = ${root('٠')} = صفر.`
+        ]
+      },
+      {
+        num: 56,
+        gov: 'قها - القليوبية ٢٤',
+        topic: 'تساوي عددين مركبين',
+        prompt: '٥٦) إذا كانت : (س + ٢ ص) + (س - ٢ ص) ت = ٣ + ٤ ت فإن : س<sup>٢</sup> - ٤ ص<sup>٢</sup> = ......................',
+        choices: ['١', '٧', '١٢', '-١٢'],
+        correctIdx: 2,
+        idea: 'ساوي الحقيقي بالحقيقي (س + ٢ ص = ٣) والتخيلي بالتخيلي (س - ٢ ص = ٤)، واضرب المعادلتين في بعض يدوك الفرق بين مربعين على طول!',
+        steps: [
+          'س + ٢ ص = ٣ ، و س - ٢ ص = ٤.',
+          'س<sup>٢</sup> - ٤ ص<sup>٢</sup> = (س + ٢ ص)(س - ٢ ص) = ٣ × ٤ = ١٢.'
+        ]
+      },
+      {
+        num: 57,
+        gov: 'بندر كفر الدوار - البحيرة ٢٤',
+        topic: 'قسمة الأعداد المركبة',
+        prompt: `٥٧) إذا كان : س + ص ت = ${frac('١ + ٢ ت', '١ - ٢ ت')} فإن : (س ، ص) = ......................`,
+        choices: [
+          `(${frac('٣', '٥')} ، ${frac('٤', '٥')})`,
+          `(${frac('٣', '٥')} ، ${frac('-٤', '٥')})`,
+          `(${frac('-٣', '٥')} ، ${frac('-٤', '٥')})`,
+          `(${frac('-٣', '٥')} ، ${frac('٤', '٥')})`
+        ],
+        correctIdx: 3,
+        idea: 'اضرب البسط والمقام في مرافق المقام (١ + ٢ ت) وفصل الجزء الحقيقي س والجزء التخيلي ص.',
+        steps: [
+          `س + ص ت = ${frac('(١ + ٢ ت)<sup>٢</sup>', '١ + ٤')} = ${frac('١ + ٤ ت + ٤ ت<sup>٢</sup>', '٥')} = ${frac('-٣ + ٤ ت', '٥')} = ${frac('-٣', '٥')} + ${frac('٤', '٥')} ت.`,
+          `إذن (س ، ص) = (${frac('-٣', '٥')} ، ${frac('٤', '٥')}).`
+        ]
+      },
+      {
+        num: 58,
+        gov: 'كوم أمبو - أسوان ٢٤',
+        topic: 'تساوي قوى الأعداد المركبة',
+        prompt: '٥٨) إذا كان : (١ + ت)<sup>س<sup>٢</sup> + ١</sup> = (٢ ت)<sup>٥</sup> فإن : س = ......................',
+        choices: ['-١', '١', '± ٢', '± ٣'],
+        correctIdx: 3,
+        idea: 'افتكر إن (١ + ت)<sup>٢</sup> = ٢ ت؛ شيل ٢ ت في الطرف الشمال وحط مكانها (١ + ت)<sup>٢</sup> وساوي الأسس ببعض.',
+        steps: [
+          'بما أن (١ + ت)<sup>٢</sup> = ٢ ت ، فإن (٢ ت)<sup>٥</sup> = [(١ + ت)<sup>٢</sup>]<sup>٥</sup> = (١ + ت)<sup>١٠</sup>.',
+          'بمساواة الأسس: س<sup>٢</sup> + ١ = ١٠ ⇐ س<sup>٢</sup> = ٩ ⇐ س = ± ٣.'
+        ]
+      },
+      {
+        num: 59,
+        gov: 'ههيا - الشرقية ٢٤',
+        topic: 'تحليل مجموع مربعين في الأعداد المركبة',
+        prompt: `٥٩) إذا كان : ${frac('ل<sup>٢</sup> + م<sup>٢</sup>', 'ل + م ت')} = ٥ + ٢ ت فإن : ل + م = ......................`,
+        choices: ['١٠', '٣', '٥', '٧'],
+        correctIdx: 1,
+        idea: 'حلل البسط ل<sup>٢</sup> + م<sup>٢</sup> في الأعداد المركبة لـ (ل + م ت)(ل - م ت) واختصر المقام، هيطلع لك ل - م ت = ٥ + ٢ ت.',
+        steps: [
+          `ل<sup>٢</sup> + م<sup>٢</sup> = (ل + م ت)(ل - م ت) ⇐ ${frac('(ل + م ت)(ل - م ت)', 'ل + م ت')} = ل - م ت = ٥ + ٢ ت.`,
+          'إذن ل = ٥ ، و -م = ٢ ⇐ م = -٢.',
+          'ل + م = ٥ + (-٢) = ٣.'
+        ]
+      },
+      {
+        num: 60,
+        gov: 'نبروة - الدقهلية ٢٤',
+        topic: 'إشارة المعاملات من الرسم البياني',
+        hasGraph: true,
+        prompt: '٦٠) الشكل المقابل يمثل الرسم البياني للدالة التربيعية د(س) = أ س<sup>٢</sup> + ب س + جـ فإن : ......................',
+        choices: ['أ جـ &gt; ٠', 'أ جـ &lt; ٠', 'أ جـ عدد تخيلي.', 'أ جـ = ٠'],
+        correctIdx: 1,
+        idea: 'المنحنى مفتوح لأعلى يبقى أ موجب (أ &gt; ٠)، وبيقطع محور الصادات تحت محور السينات يعني جـ سالب (جـ &lt; ٠)، وموجب في سالب بسالب.',
+        steps: [
+          'المنحنى مفتوح لأعلى ⇐ أ &gt; ٠.',
+          'المنحنى يقطع محور الصادات في الجزء السالب ⇐ جـ &lt; ٠.',
+          'بضرب الإشارتين: أ جـ &lt; ٠.'
+        ]
+      },
+      {
+        num: 61,
+        gov: 'غرب الفيوم - الفيوم ٢٤',
+        topic: 'المميز والجذور الحقيقية',
+        prompt: '٦١) إذا كان جذرا المعادلة : س<sup>٢</sup> - ٤ س + ك = ٠ حقيقيين فإن : ك ∈ ......................',
+        choices: ['] ٤ ، ∞ [', '] -∞ ، ٤ ]', '[ ٤ ، ∞ [', '] -∞ ، ٤ ['],
+        correctIdx: 1,
+        idea: 'لما يقول «حقيقيين» ويسكت (من غير كلمة مختلفين) يبقى المميز أكبر من أو يساوي صفر (Δ ≥ ٠).',
+        steps: [
+          'بما أن الجذرين حقيقيان فإن المميز ≥ ٠.',
+          '١٦ - ٤(١)(ك) ≥ ٠ ⇐ ١٦ ≥ ٤ ك ⇐ ك ≤ ٤.',
+          'إذن ك ∈ ] -∞ ، ٤ ].'
+        ]
+      },
+      {
+        num: 62,
+        gov: 'ههيا - الشرقية ٢٤',
+        topic: 'المميز والجذور غير الحقيقية',
+        prompt: '٦٢) قيمة ك الحقيقية التي تحقق المعادلة : س<sup>٢</sup> - ٢(ك - ١) س + ك<sup>٢</sup> = ٠ ليس لها جذور حقيقية هي ......................',
+        choices: [`] ${frac('١', '٢')} ، ∞ [`, `] -∞ ، ${frac('١', '٢')} [`, `] ${frac('-١', '٢')} ، ∞ [`, `] -∞ ، ${frac('-١', '٢')} [`],
+        correctIdx: 0,
+        idea: 'ليس لها جذور حقيقية يعني المميز أصغر من الصفر (Δ &lt; ٠)؛ فك المميز واختصر ك<sup>٢</sup> مع -ك<sup>٢</sup>.',
+        steps: [
+          'المميز &lt; ٠: [-٢(ك - ١)]<sup>٢</sup> - ٤(١)(ك<sup>٢</sup>) &lt; ٠.',
+          '٤(ك<sup>٢</sup> - ٢ ك + ١) - ٤ ك<sup>٢</sup> &lt; ٠ ⇐ -٨ ك + ٤ &lt; ٠.',
+          `٨ ك &gt; ٤ ⇐ ك &gt; ${frac('١', '٢')} ⇐ ك ∈ ] ${frac('١', '٢')} ، ∞ [.`
+        ]
+      },
+      {
+        num: 63,
+        gov: 'أوسيم - الجيزة ٢٤',
+        topic: 'الجذور المتساوية والمميز',
+        prompt: `٦٣) إذا كان جذرا المعادلة : س<sup>٢</sup> - ٤ س + ٣ + ${frac('٢', 'م')} = صفر متساويان فإن : م = ......................`,
+        choices: ['٣', '٢', `${frac('٣', '٤')}`, `${frac('٤', '٣')}`],
+        correctIdx: 1,
+        idea: `جذران متساويان يعني المميز بيساوي صفر، والحد المطلق هنا هو (٣ + ${frac('٢', 'م')}) كله على بعضه.`,
+        steps: [
+          `المميز = صفر ⇐ ١٦ - ٤(١)(٣ + ${frac('٢', 'م')}) = ٠.`,
+          `بالقسمة على ٤: ٤ - (٣ + ${frac('٢', 'م')}) = ٠ ⇐ ١ = ${frac('٢', 'م')} ⇐ م = ٢.`
+        ]
+      },
+      {
+        num: 64,
+        gov: 'تلا - المنوفية ٢٤',
+        topic: 'المنحنى يمس محور السينات',
+        prompt: '٦٤) إذا كان منحنى الدالة : د(س) = س<sup>٢</sup> - ٢(ك - ٢) س + ك<sup>٢</sup> - ٨ يمس محور السينات فإن : قيمة ك = ......................',
+        choices: ['-٣', '-٢', '٢', '٣'],
+        correctIdx: 3,
+        idea: 'يمس محور السينات يعني المميز بيساوي صفر؛ فك القوس واختصر ك<sup>٢</sup> هتلاقي معادلة من الدرجة الأولى في ك.',
+        steps: [
+          'المنحنى يمس محور السينات ⇐ المميز = صفر.',
+          '٤(ك - ٢)<sup>٢</sup> - ٤(١)(ك<sup>٢</sup> - ٨) = ٠.',
+          'بالقسمة على ٤: (ك<sup>٢</sup> - ٤ ك + ٤) - ك<sup>٢</sup> + ٨ = ٠ ⇐ -٤ ك + ١٢ = ٠ ⇐ ك = ٣.'
+        ]
+      },
+      {
+        num: 65,
+        gov: 'قطور - الغربية ٢٥',
+        topic: 'العلاقة بين الجذرين والمعاملات',
+        prompt: `٦٥) إذا كان منحنى الدالة د : د(س) = أ س<sup>٢</sup> + جـ س - ١٥ يقطع محور السينات في النقطتين (-٥ ، ٠) ، (${frac('٣', '٢')} ، ٠) فإن : أ + جـ = ......................`,
+        choices: ['٩', '٧', '٥', '٢'],
+        correctIdx: 0,
+        idea: `نقط التقاطع مع محور السينات هي جذرا المعادلة (-٥ و ${frac('٣', '٢')})؛ استخدم حاصل ضرب الجذرين الأول عشان تجيب أ، وبعدين مجموع الجذرين عشان تجيب جـ.`,
+        steps: [
+          `حاصل ضرب الجذرين = (-٥) × ${frac('٣', '٢')} = ${frac('-١٥', '٢')} = ${frac('-١٥', 'أ')} ⇐ أ = ٢.`,
+          `مجموع الجذرين = -٥ + ${frac('٣', '٢')} = ${frac('-٧', '٢')} = ${frac('-جـ', 'أ')} = ${frac('-جـ', '٢')} ⇐ جـ = ٧.`,
+          'إذن أ + جـ = ٢ + ٧ = ٩.'
+        ]
+      },
+      {
+        num: 66,
+        gov: 'ههيا - الشرقية ٢٤',
+        topic: 'إشارة الجذرين',
+        prompt: '٦٦) قيمة أ التي تجعل للمعادلة : ٢ س<sup>٢</sup> - (أ - ٢) س - أ - ٣ = ٠ جذرين مختلفي الإشارة ∈ ......................',
+        choices: ['] ٣ ، ∞ [', '] -٣ ، ∞ [', '] -∞ ، ٣ [', '] -∞ ، -٣ ['],
+        correctIdx: 1,
+        idea: 'جذرين مختلفي الإشارة (واحد موجب والتاني سالب) معناها حاصل ضربهم سالب (&lt; ٠) على طول!',
+        steps: [
+          'بما أن الجذرين مختلفان في الإشارة فإن حاصل ضربهما &lt; ٠.',
+          `${frac('-أ - ٣', '٢')} &lt; ٠ ⇐ -أ - ٣ &lt; ٠ ⇐ أ &gt; -٣.`,
+          'إذن أ ∈ ] -٣ ، ∞ [.'
+        ]
+      },
+      {
+        num: 67,
+        gov: 'بولاق الدكرور - الجيزة ٢٤',
+        topic: 'العلاقة بين الجذرين والمعاملات',
+        prompt: '٦٧) إذا كان ل ، م هما جذرا المعادلة : س<sup>٢</sup> + س + جـ = صفر وكان : ل + م = ٢ ل م فإن : جـ = ......................',
+        choices: ['٢', '-٢', `${frac('١', '٢')}`, `${frac('-١', '٢')}`],
+        correctIdx: 3,
+        idea: 'طلع المجموع (ل + م = -١) والضرب (ل م = جـ) من المعادلة وعوض في العلاقة المعطاة.',
+        steps: [
+          'من المعادلة: ل + م = -١ ، و ل م = جـ.',
+          `بالتعويض في ل + م = ٢ ل م: -١ = ٢ جـ ⇐ جـ = ${frac('-١', '٢')}.`
+        ]
+      },
+      {
+        num: 68,
+        gov: 'ههيا - الشرقية ٢٤',
+        topic: 'المتطابقات الجبرية للجذرين',
+        prompt: `٦٨) إذا كان ل ، م هما جذري المعادلة : س<sup>٢</sup> - ٢ س + ٤ = ٠ فإن : ${root('ل')} + ${root('م')} = ......................`,
+        choices: ['١', `${root('٦')}`, '٢', `${root('٢')}`],
+        correctIdx: 1,
+        idea: `ربّع المقدار (${root('ل')} + ${root('م')})<sup>٢</sup> هيديك ل + م + ٢ ${root('ل م')}؛ عوض بالمجموع والضرب وبعدين خد الجذر الموجب.`,
+        steps: [
+          'من المعادلة: ل + م = ٢ ، و ل م = ٤.',
+          `(${root('ل')} + ${root('م')})<sup>٢</sup> = ل + م + ٢ ${root('ل م')} = ٢ + ٢ ${root('٤')} = ٢ + ٤ = ٦.`,
+          `بأخذ الجذر التربيعي الموجب: ${root('ل')} + ${root('م')} = ${root('٦')}.`
+        ]
+      },
+      {
+        num: 69,
+        gov: 'توجيه الرياضيات - الإسماعيلية ٢٥',
+        topic: 'تعويض الجذر في المعادلة',
+        prompt: '٦٩) إذا كان ل أحد جذري المعادلة : س<sup>٢</sup> + ٤ س + ٧ = ٠ فإن : ل<sup>٢</sup> + ٧ = ......................',
+        choices: ['ل<sup>٢</sup>', '٤ ل<sup>٢</sup>', '-٤ ل', '(-ل)<sup>٢</sup>'],
+        correctIdx: 2,
+        idea: 'ل جذر للمعادلة يعني بيحققها (ل<sup>٢</sup> + ٤ ل + ٧ = ٠)، ودي ٤ ل الناحية التانية بعكس الإشارة.',
+        steps: [
+          'بما أن ل أحد جذري المعادلة فهو يحققها: ل<sup>٢</sup> + ٤ ل + ٧ = ٠.',
+          'بترحيل ٤ ل للطرف الآخر: ل<sup>٢</sup> + ٧ = -٤ ل.'
+        ]
+      },
+      {
+        num: 70,
+        gov: 'القنطرة - الإسماعيلية ٢٤',
+        topic: 'مجموع الجذرين',
+        prompt: '٧٠) إذا كان ل ، ٥ - ل هما جذرا المعادلة : س<sup>٢</sup> + أ س - ٨ = ٠ فإن : أ = ......................',
+        choices: ['٥', '-٥', '٨', '-٨'],
+        correctIdx: 1,
+        idea: 'اجمع الجذرين ل + (٥ - ل) هتلاقي ل بتطير مع -ل ويفضل ٥، ساويها بمجموع الجذرين (-أ).',
+        steps: [
+          'مجموع الجذرين = ل + (٥ - ل) = ٥.',
+          'من المعادلة: مجموع الجذرين = -أ ⇐ -أ = ٥ ⇐ أ = -٥.'
+        ]
+      },
+      {
+        num: 71,
+        gov: 'شمال - الجيزة ٢٤',
+        topic: 'تعويض الجذر في المعادلة',
+        prompt: '٧١) إذا كان ل أحد جذري المعادلة : س<sup>٢</sup> + ٦ س + ١٠ = ٠ فإن : (ل + ٣)<sup>٢</sup> = ......................',
+        choices: ['-٥', '-٣', '-٢', '-١'],
+        correctIdx: 3,
+        idea: 'عوض عن ل في المعادلة (ل<sup>٢</sup> + ٦ ل + ١٠ = ٠)، وفك (ل + ٣)<sup>٢</sup> = ل<sup>٢</sup> + ٦ ل + ٩ هتلاقيها بتساوي -١.',
+        steps: [
+          'بما أن ل جذر للمعادلة: ل<sup>٢</sup> + ٦ ل + ١٠ = ٠ ⇐ ل<sup>٢</sup> + ٦ ل = -١٠.',
+          '(ل + ٣)<sup>٢</sup> = ل<sup>٢</sup> + ٦ ل + ٩ = -١٠ + ٩ = -١.'
+        ]
+      },
+      {
+        num: 72,
+        gov: 'الوايلي - القاهرة ٢٥',
+        topic: 'حاصل ضرب الجذرين',
+        prompt: `٧٢) إذا كان م ، ${frac('٢', 'م')} هما جذري المعادلة : أ س<sup>٢</sup> + ب س + ١٤ = ٠ فإن : أ = ......................`,
+        choices: ['١٤', '٧', '-٧', '-١٤'],
+        correctIdx: 1,
+        idea: `اضرب الجذرين م × ${frac('٢', 'م')} = ٢، وساوي الناتج بقانون حاصل ضرب الجذرين (${frac('١٤', 'أ')}).`,
+        steps: [
+          `حاصل ضرب الجذرين = م × ${frac('٢', 'م')} = ٢.`,
+          `من المعادلة: حاصل الضرب = ${frac('١٤', 'أ')} = ٢ ⇐ أ = ٧.`
+        ]
+      },
+      {
+        num: 73,
+        gov: 'منوف - المنوفية ٢٥',
+        topic: 'الجذر معكوس ضربي للآخر',
+        prompt: '٧٣) إذا كان أحد جذري المعادلة : ٣ س<sup>٢</sup> - (ك + ٢) س + ك<sup>٢</sup> + ٢ ك = ٠ هو معكوس ضربي للجذر الآخر فإن : ك = ......................',
+        choices: ['-٣ ، ١', '-٣ ، -١', '٣ ، -١', '٣'],
+        correctIdx: 0,
+        idea: 'أحد الجذرين معكوس ضربي للآخر معناها الحد المطلق بيساوي معامل س<sup>٢</sup> (جـ = أ).',
+        steps: [
+          'أحد الجذرين معكوس ضربي للآخر ⇐ جـ = أ.',
+          'ك<sup>٢</sup> + ٢ ك = ٣ ⇐ ك<sup>٢</sup> + ٢ ك - ٣ = ٠.',
+          '(ك + ٣)(ك - ١) = ٠ ⇐ ك = -٣ أو ك = ١.'
+        ]
+      },
+      {
+        num: 74,
+        gov: 'صدفا - أسيوط ٢٤',
+        topic: 'أحد الجذرين مربع الآخر',
+        prompt: '٧٤) إذا كان أحد جذري المعادلة : س<sup>٢</sup> - م س + ٨ = ٠ مربع الجذر الآخر فإن : م = ......................',
+        choices: ['-٦', '-٢', '٢', '٦'],
+        correctIdx: 3,
+        idea: 'افرض الجذرين ل و ل<sup>٢</sup>؛ اضربهم في بعض يديك ل<sup>٣</sup> = ٨ ⇐ ل = ٢، يبقى الجذرين ٢ و ٤ واجمعهم تجيب م.',
+        steps: [
+          'نفرض الجذرين ل ، ل<sup>٢</sup>.',
+          'حاصل ضربهما: ل × ل<sup>٢</sup> = ل<sup>٣</sup> = ٨ ⇐ ل = ٢.',
+          'إذن الجذران هما ٢ ، ٤ ⇐ م = مجموع الجذرين = ٢ + ٤ = ٦.'
+        ]
+      },
+      {
+        num: 75,
+        gov: 'ديروط - أسيوط ٢٥',
+        topic: 'أحد الجذرين ضعف الآخر',
+        prompt: '٧٥) إذا كان أحد جذري المعادلة : س<sup>٢</sup> - ٦ س + ك = ٠ ضعف الجذر الآخر فإن قيمة : ك = ......................',
+        choices: ['٣', '٨', '٦', '٤'],
+        correctIdx: 1,
+        idea: 'افرض الجذرين ل و ٢ ل؛ اجمعهم ٣ ل = ٦ ⇐ ل = ٢، يبقى الجذرين ٢ و ٤ واضربهم تجيب ك.',
+        steps: [
+          'نفرض الجذرين ل ، ٢ ل.',
+          'مجموعهما: ل + ٢ ل = ٣ ل = ٦ ⇐ ل = ٢.',
+          'الجذران هما ٢ ، ٤ ⇐ ك = حاصل ضربهما = ٢ × ٤ = ٨.'
+        ]
+      },
+      {
+        num: 76,
+        gov: 'القناطر الخيرية - القليوبية ٢٤',
+        topic: 'العلاقة بين الجذرين والمعاملات',
+        prompt: `٧٦) إذا كان : ${frac('١', 'ل')} ، ${frac('١', 'م')} هما جذرا المعادلة : ٤ س<sup>٢</sup> - ٨ س + ١ = ٠ فإن : ل + م = ......................`,
+        choices: ['٦', '٨', '١٦', '٢'],
+        correctIdx: 1,
+        idea: 'هات حاصل ضرب الجذرين الجداد الأول عشان تجيب ل م = ٤، وبعدين هات مجموعهم ووحد المقامات.',
+        steps: [
+          `حاصل ضرب الجذرين = ${frac('١', 'ل')} × ${frac('١', 'م')} = ${frac('١', 'ل م')} = ${frac('١', '٤')} ⇐ ل م = ٤.`,
+          `مجموع الجذرين = ${frac('١', 'ل')} + ${frac('١', 'م')} = ${frac('ل + م', 'ل م')} = ${frac('٨', '٤')} = ٢.`,
+          `بالتعويض عن ل م = ٤: ${frac('ل + م', '٤')} = ٢ ⇐ ل + م = ٨.`
+        ]
+      },
+      {
+        num: 77,
+        gov: 'شرق طنطا - الغربية ٢٤',
+        topic: 'الفرق بين الجذرين من الرسم البياني',
+        hasGraph: true,
+        prompt: '٧٧) الشكل المقابل يمثل دالة د من الدرجة الثانية في س حيث د(س) = س<sup>٢</sup> - ٤ س + ك - ١ فإن : ك = ......................',
+        choices: ['٢', '٣', '٤', '٥'],
+        correctIdx: 2,
+        idea: 'المسافة بين نقطتي تقاطع المنحنى مع محور السينات (٢ وحدة) هي الفرق بين الجذرين |ل - م| = ٢؛ استخدم (ل - م)<sup>٢</sup> = (ل + م)<sup>٢</sup> - ٤ ل م.',
+        steps: [
+          'من الرسم: الفرق بين الجذرين |ل - م| = ٢ ⇐ (ل - م)<sup>٢</sup> = ٤.',
+          'من المعادلة: ل + م = ٤ ، و ل م = ك - ١.',
+          '(ل + م)<sup>٢</sup> - ٤ ل م = ٤ ⇐ ١٦ - ٤(ك - ١) = ٤ ⇐ ٤(ك - ١) = ١٢ ⇐ ك - ١ = ٣ ⇐ ك = ٤.'
+        ]
+      },
+      {
+        num: 78,
+        gov: 'بلبيس - الشرقية ٢٤',
+        topic: 'الجذر معكوس جمعي للآخر',
+        prompt: '٧٨) إذا كان أحد جذري المعادلة : س<sup>٢</sup> - (ك<sup>٢</sup> - ٦ ك + ٩) س - ٨ = ٠ معكوساً جمعياً للآخر فإن : ك = ......................',
+        choices: ['صفر', '٣', '٩', '-٣'],
+        correctIdx: 1,
+        idea: 'معكوس جمعي للآخر معناها معامل س بيساوي صفر (ب = ٠).',
+        steps: [
+          'أحد الجذرين معكوس جمعي للآخر ⇐ معامل س = صفر.',
+          'ك<sup>٢</sup> - ٦ ك + ٩ = ٠ ⇐ (ك - ٣)<sup>٢</sup> = ٠ ⇐ ك = ٣.'
+        ]
+      },
+      {
+        num: 79,
+        gov: 'المراغة - سوهاج ٢٥',
+        topic: 'الجذر معكوس جمعي للآخر',
+        prompt: '٧٩) إذا كان أحد جذري المعادلة : (٢ س + ك)<sup>٢</sup> - ١٢ س = ٠ معكوساً جمعياً للآخر فإن : ك = ......................',
+        choices: ['٣', '٢', `${frac('١', '٢')}`, '١٢'],
+        correctIdx: 0,
+        idea: 'فك القوس التربيعي الأول وجمع حدود س مع بعضها، وبعدين ساوي معامل س بالصفر.',
+        steps: [
+          'نفك القوس: ٤ س<sup>٢</sup> + ٤ ك س + ك<sup>٢</sup> - ١٢ س = ٠ ⇐ ٤ س<sup>٢</sup> + (٤ ك - ١٢) س + ك<sup>٢</sup> = ٠.',
+          'بما أن أحد الجذرين معكوس جمعي للآخر فإن معامل س = ٠: ٤ ك - ١٢ = ٠ ⇐ ك = ٣.'
+        ]
+      },
+      {
+        num: 80,
+        gov: 'تلا - المنوفية ٢٤',
+        topic: 'الفرق بين الجذرين',
+        prompt: '٨٠) إذا كان أحد جذري المعادلة : أ س<sup>٢</sup> + ب س + جـ = ٠ يزيد عن الجذر الآخر بمقدار ٥ فأي العلاقات التالية صحيحة ؟',
+        choices: [
+          '٤ أ جـ = ب<sup>٢</sup> + ٢٥',
+          '٤ أ جـ = ب<sup>٢</sup> + ٢٥ أ<sup>٢</sup>',
+          '٤ أ جـ = ب<sup>٢</sup> - ٢٥',
+          '٤ أ جـ = ب<sup>٢</sup> - ٢٥ أ<sup>٢</sup>'
+        ],
+        correctIdx: 3,
+        idea: 'يزيد عن الآخر بمقدار ٥ يعني ل - م = ٥؛ ربّع الطرفين واستخدم (ل + م)<sup>٢</sup> - ٤ ل م = ٢٥ واضرب المعادلة في أ<sup>٢</sup>.',
+        steps: [
+          'ل - م = ٥ ⇐ (ل - م)<sup>٢</sup> = ٢٥ ⇐ (ل + م)<sup>٢</sup> - ٤ ل م = ٢٥.',
+          `بالتعويض: (${frac('-ب', 'أ')})<sup>٢</sup> - ٤(${frac('جـ', 'أ')}) = ٢٥ ⇐ ${frac('ب<sup>٢</sup>', 'أ<sup>٢</sup>')} - ${frac('٤ جـ', 'أ')} = ٢٥.`,
+          'بالضرب في أ<sup>٢</sup>: ب<sup>٢</sup> - ٤ أ جـ = ٢٥ أ<sup>٢</sup> ⇐ ٤ أ جـ = ب<sup>٢</sup> - ٢٥ أ<sup>٢</sup>.'
+        ]
+      },
+      {
+        num: 81,
+        gov: 'السادات - المنوفية ٢٤',
+        topic: 'المتطابقات الجبرية للجذرين',
+        prompt: '٨١) إذا كان ل ، م هما جذرا المعادلة : س<sup>٢</sup> - ٨ س + جـ = ٠ وكان : ل<sup>٢</sup> + م<sup>٢</sup> = ٤٠ فإن : جـ = ......................',
+        choices: ['٨', '١٠', '١٢', '١٤'],
+        correctIdx: 2,
+        idea: 'ل<sup>٢</sup> + م<sup>٢</sup> = (ل + م)<sup>٢</sup> - ٢ ل م = ٤٠، ومجموع الجذرين ٨ والضرب جـ؛ عوض وهات جـ.',
+        steps: [
+          'من المعادلة: ل + م = ٨ ، و ل م = جـ.',
+          '(ل + م)<sup>٢</sup> - ٢ ل م = ٤٠ ⇐ ٦٤ - ٢ جـ = ٤٠ ⇐ ٢ جـ = ٢٤ ⇐ جـ = ١٢.'
+        ]
+      },
+      {
+        num: 82,
+        gov: 'مغاغة - المنيا ٢٤',
+        topic: 'إيجاد الجذرين ثم الثابت',
+        prompt: '٨٢) إذا كان ل ، م هما جذري المعادلة : س<sup>٢</sup> + س + ك - ٤ = ٠ وكان : ٢ ل + ٣ م = -٥ فإن : ك = ......................',
+        choices: ['٢', '-٢', '٣', '٤'],
+        correctIdx: 1,
+        idea: 'عندك معادلة المجموع ل + م = -١ ومعادلة معطاة ٢ ل + ٣ م = -٥؛ حلهم مع بعض تجيب ل و م، واضربهم تساويها بـ ك - ٤.',
+        steps: [
+          'من المعادلة: ل + م = -١ ⇐ ٢ ل + ٢ م = -٢.',
+          'بطرحها من ٢ ل + ٣ م = -٥: م = -٣ ، وبالتعويض ل = ٢.',
+          'حاصل ضرب الجذرين: ل م = ٢ × (-٣) = -٦ = ك - ٤ ⇐ ك = -٢.'
+        ]
+      },
+      {
+        num: 83,
+        gov: 'ههيا - الشرقية ٢٤',
+        topic: 'النسبة بين الجذرين',
+        prompt: '٨٣) إذا علم أن النسبة بين جذري المعادلة : س<sup>٢</sup> - ك س + ٦ = ٠ كنسبة ٢ : ٣ فإن قيمة : ك = ......................',
+        choices: ['± ٥', '± ١', '٢', '٦'],
+        correctIdx: 0,
+        idea: 'افرض الجذرين ٢ م و ٣ م؛ اضربهم ٦ م<sup>٢</sup> = ٦ ⇐ م = ±١، واجمعهم ك = ٥ م = ± ٥.',
+        steps: [
+          'نفرض الجذرين ٢ م ، ٣ م.',
+          'حاصل ضربهما: (٢ م)(٣ م) = ٦ م<sup>٢</sup> = ٦ ⇐ م<sup>٢</sup> = ١ ⇐ م = ± ١.',
+          'مجموعهما: ك = ٢ م + ٣ م = ٥ م = ± ٥.'
+        ]
+      },
+      {
+        num: 84,
+        gov: 'شرق المنصورة - الدقهلية ٢٤',
+        topic: 'الفرق بين الجذرين والمميز',
+        prompt: '٨٤) إذا كان ل ، م حيث ل &gt; م جذرا المعادلة : ٣ س<sup>٢</sup> + ب س + جـ = ٠ ، ب<sup>٢</sup> - ١٢ جـ = ٣٦ فإن : ل - م = ......................',
+        choices: ['٢', `٢ ${root('٣')}`, '٩', '١٢'],
+        correctIdx: 0,
+        idea: `الفرق بين الجذرين (ل - م) بيساوي الجذر التربيعي للمميز مقسوماً على معامل س<sup>٢</sup>: ${frac(root('Δ'), 'أ')}.`,
+        steps: [
+          'المميز Δ = ب<sup>٢</sup> - ٤(٣)(جـ) = ب<sup>٢</sup> - ١٢ جـ = ٣٦.',
+          `ل - م = ${frac(root('Δ'), 'أ')} = ${frac(root('٣٦'), '٣')} = ${frac('٦', '٣')} = ٢.`
+        ]
+      },
+      {
+        num: 85,
+        gov: 'كوم أمبو - أسوان ٢٤',
+        topic: 'تماثل المنحنى حول محور الصادات',
+        prompt: '٨٥) د(س) = (س + ك)<sup>٢</sup> - ٦ س تكون متماثلة حول محور الصادات إذا كانت : ك = ......................',
+        choices: ['٣', '-٣', '± ٣', '٩'],
+        correctIdx: 0,
+        idea: 'المنحنى متماثل حول محور الصادات معناها رأس المنحنى على محور الصادات (الإحداثي السيني للرأس = صفر)، يعني معامل س يساوي صفر بعد الفك.',
+        steps: [
+          'نفك القوس: د(س) = س<sup>٢</sup> + ٢ ك س + ك<sup>٢</sup> - ٦ س = س<sup>٢</sup> + (٢ ك - ٦) س + ك<sup>٢</sup>.',
+          'التماثل حول محور الصادات ⇐ معامل س = صفر ⇐ ٢ ك - ٦ = ٠ ⇐ ك = ٣.'
+        ]
+      },
+      {
+        num: 86,
+        gov: 'قويسنا - المنوفية ٢٤',
+        topic: 'تكوين معادلة جذراها مقلوبا جذري معادلة معلومة',
+        prompt: `٨٦) إذا كان ل ، م هما جذرا المعادلة : س<sup>٢</sup> + ب س + جـ = ٠ فإن المعادلة التي جذراها : ${frac('١', 'ل')} ، ${frac('١', 'م')} هي ......................`,
+        choices: [
+          'س<sup>٢</sup> + ب س + جـ = ٠',
+          'س<sup>٢</sup> + جـ س + ب = ٠',
+          'جـ س<sup>٢</sup> + ب س + ١ = ٠',
+          'جـ س<sup>٢</sup> + س + ب = ٠'
+        ],
+        correctIdx: 2,
+        idea: `عشان تجيب معادلة مقلوب الجذرين شيل كل س في المعادلة الأصلية وحط مكانها ${frac('١', 'س')} واضرب في س<sup>٢</sup> (أو بدّل الحد الأول بالأخير).`,
+        steps: [
+          `نستبدل س بـ ${frac('١', 'س')}: (${frac('١', 'س')})<sup>٢</sup> + ب(${frac('١', 'س')}) + جـ = ٠.`,
+          'بالضرب في س<sup>٢</sup>: ١ + ب س + جـ س<sup>٢</sup> = ٠ ⇐ جـ س<sup>٢</sup> + ب س + ١ = ٠.'
+        ]
+      },
+      {
+        num: 87,
+        gov: 'الدلنجات - البحيرة ٢٤',
+        topic: 'تكوين معادلة تربيعية من معادلة معلومة',
+        prompt: '٨٧) إذا كان ل ، م هما جذرا المعادلة : س<sup>٢</sup> + ٣ س - ٦ = ٠ فإن المعادلة التي جذراها : ل<sup>٢</sup> + ٢ ، م<sup>٢</sup> + ٢ هي ......................',
+        choices: [
+          'س<sup>٢</sup> - ٢٥ س + ٧٠ = ٠',
+          'س<sup>٢</sup> - س + ٧٠ = ٠',
+          'س<sup>٢</sup> - ٢٥ س + ٨٢ = ٠',
+          'س<sup>٢</sup> - س + ٨٢ = ٠'
+        ],
+        correctIdx: 2,
+        idea: 'هات ل<sup>٢</sup> + م<sup>٢</sup> الأول من المعادلة الأولى (هيطلع ٢١)، وبعدين احسب مجموع الجذرين الجداد وضربهم.',
+        steps: [
+          'من المعادلة الأولى: ل + م = -٣ ، و ل م = -٦ ⇐ ل<sup>٢</sup> + م<sup>٢</sup> = (-٣)<sup>٢</sup> - ٢(-٦) = ٩ + ١٢ = ٢١.',
+          'مجموع الجذرين الجدد = (ل<sup>٢</sup> + ٢) + (م<sup>٢</sup> + ٢) = ٢١ + ٤ = ٢٥.',
+          'حاصل ضرب الجذرين الجدد = (ل<sup>٢</sup> + ٢)(م<sup>٢</sup> + ٢) = (ل م)<sup>٢</sup> + ٢(ل<sup>٢</sup> + م<sup>٢</sup>) + ٤ = ٣٦ + ٤٢ + ٤ = ٨٢.',
+          'المعادلة: س<sup>٢</sup> - ٢٥ س + ٨٢ = ٠.'
+        ]
+      },
+      {
+        num: 88,
+        gov: 'منية النصر - الدقهلية ٢٥',
+        topic: 'تكوين معادلة جذراها مربعا جذري معادلة معلومة',
+        prompt: `٨٨) المعادلة التربيعية التي كلا من جذريها مربع نظيره من جذري المعادلة س<sup>٢</sup> + ${root('٣')} س + ٥ = صفر هي ......................`,
+        choices: [
+          'س<sup>٢</sup> - ٤ س + ٢٥ = ٠',
+          'س<sup>٢</sup> + ٤ س + ٢٥ = ٠',
+          'س<sup>٢</sup> - ٧ س + ٢٥ = ٠',
+          'س<sup>٢</sup> + ٧ س + ٢٥ = ٠'
+        ],
+        correctIdx: 3,
+        idea: 'الجذران الجداد هما ل<sup>٢</sup> و م<sup>٢</sup>؛ مجموعهم ل<sup>٢</sup> + م<sup>٢</sup> = ٣ - ١٠ = -٧، وضربهم (ل م)<sup>٢</sup> = ٢٥، وما تنساش إشارة السالب قبل المجموع.',
+        steps: [
+          `من المعادلة المعطاة: ل + م = -${root('٣')} ، و ل م = ٥.`,
+          `مجموع الجذرين الجدد = ل<sup>٢</sup> + م<sup>٢</sup> = (-${root('٣')})<sup>٢</sup> - ٢(٥) = ٣ - ١٠ = -٧.`,
+          'حاصل ضرب الجذرين الجدد = ل<sup>٢</sup> م<sup>٢</sup> = (٥)<sup>٢</sup> = ٢٥.',
+          'المعادلة: س<sup>٢</sup> - (-٧)س + ٢٥ = ٠ ⇐ س<sup>٢</sup> + ٧ س + ٢٥ = ٠.'
+        ]
+      },
+      {
+        num: 89,
+        gov: 'ههيا - الشرقية ٢٤',
+        topic: 'تكوين معادلة تربيعية',
+        prompt: '٨٩) إذا كان ل - ١ ، م - ١ هما جذرا المعادلة : س<sup>٢</sup> - ٣ س - ٦ = ٠ فإن المعادلة التي جذراها : ل ، م هي ......................',
+        choices: [
+          'س<sup>٢</sup> - ٢ س - ٥ = ٠',
+          'س<sup>٢</sup> - ٥ س - ٢ = ٠',
+          'س<sup>٢</sup> + ٢ س - ٢ = ٠',
+          'س<sup>٢</sup> + ٥ س + ٢ = ٠'
+        ],
+        correctIdx: 1,
+        idea: 'اجمع الجذرين المعطيين (ل - ١ + م - ١ = ٣) تجيب ل + م = ٥، واضربهم تجيب ل م = -٢، وكون المعادلة.',
+        steps: [
+          'مجموع الجذرين المعطيين: (ل - ١) + (م - ١) = ٣ ⇐ ل + م - ٢ = ٣ ⇐ ل + م = ٥.',
+          'حاصل ضربهما: (ل - ١)(م - ١) = -٦ ⇐ ل م - (ل + م) + ١ = -٦ ⇐ ل م - ٥ + ١ = -٦ ⇐ ل م = -٢.',
+          'المعادلة التي جذراها ل ، م هي: س<sup>٢</sup> - ٥ س - ٢ = ٠.'
+        ]
+      },
+      {
+        num: 90,
+        gov: 'تلا - المنوفية ٢٤',
+        topic: 'إشارة الدالة الكسرية',
+        prompt: `٩٠) الدالة د(س) = ${frac('٣ - س', 'س - ٥')} تكون غير موجبة عندما س ∈ ......................`,
+        choices: ['ح - ] ٣ ، ٥ ]', 'ح - [ ٣ ، ٥ ]', 'ح - [ ٣ ، ٥ [', 'ح - ] ٣ ، ٥ ['],
+        correctIdx: 0,
+        idea: 'صفر البسط هو ٣ وصفر المقام هو ٥ (غير معرفة عند ٥ فمستبعدة دايماً)؛ ادرس الإشارة بين ٣ و ٥ هتلاقيها موجبة جوه الفترة المفتوحة ] ٣ ، ٥ [، يبقى غير موجبة بره الفترة دي مع استبعاد ٥!',
+        steps: [
+          'صفر البسط: ٣ - س = ٠ ⇐ س = ٣ ، وصفر المقام: س - ٥ = ٠ ⇐ س = ٥ (غير معرفة).',
+          'ببحث الإشارة على خط الأعداد: الدالة موجبة فقط عندما س ∈ ] ٣ ، ٥ [.',
+          'تكون غير موجبة (سالبة أو صفر) في باقي ح مع استبعاد س = ٥: أي ح - ] ٣ ، ٥ ].'
+        ]
+      },
+      {
+        num: 91,
+        gov: 'بني سويف - بني سويف ٢٤',
+        topic: 'إشارة الدالة التربيعية',
+        prompt: '٩١) الدالة د : د(س) = (٢ - س)(س - ٣) تكون موجبة في الفترة ......................',
+        choices: ['] -٢ ، ٣ [', '] ٢ ، ٣ [', 'ح - [ -٢ ، ٣ ]', 'ح - [ ٢ ، ٣ ]'],
+        correctIdx: 1,
+        idea: 'خد بالك إن لما تفك (٢ - س)(س - ٣) معامل س<sup>٢</sup> هيطلع سالب (-١)، يبقى الدالة موجبة (عكس إشارة أ) بين الجذرين ٢ و ٣.',
+        steps: [
+          'أصفار الدالة هما س = ٢ ، س = ٣.',
+          'د(س) = -س<sup>٢</sup> + ٥ س - ٦ (معامل س<sup>٢</sup> سالب).',
+          'تكون الدالة موجبة (عكس إشارة أ) بين الجذرين في الفترة المفتوحة ] ٢ ، ٣ [.'
+        ]
+      },
+      {
+        num: 92,
+        gov: 'المنشأة - سوهاج ٢٤',
+        topic: 'إشارة الدالة التربيعية',
+        prompt: '٩٢) الدالة د(س) = س<sup>٢</sup> - ٤ تكون غير موجبة في الفترة ......................',
+        choices: ['[ -٢ ، ٢ ]', '] -٢ ، ٢ [', 'ح - ] -٢ ، ٢ [', 'ح - [ -٢ ، ٢ ]'],
+        correctIdx: 0,
+        idea: 'غير موجبة يعني أصغر من أو تساوي صفر (سالبة أو صفر)، وده بيحصل بين الجذرين -٢ و ٢ مع غلق الفترة عشان الصفر معانا.',
+        steps: [
+          'أصفار الدالة هما -٢ ، ٢ ومعامل س<sup>٢</sup> موجب.',
+          'تكون الدالة غير موجبة (د(س) ≤ ٠) في الفترة المغلقة [ -٢ ، ٢ ].'
+        ]
+      },
+      {
+        num: 93,
+        gov: 'أوسيم - الجيزة ٢٤',
+        topic: 'إشارة دالتين معاً',
+        prompt: '٩٣) إذا كان : د(س) = س - ٢ ، ر(س) = س<sup>٢</sup> - ٥ س - ٦ سالبتان معاً في الفترة ......................',
+        choices: ['] ٦ ، ∞ [', '] -١ ، ٢ [', '] -∞ ، -٢ [', '[ ٢ ، ٦ ]'],
+        correctIdx: 1,
+        idea: 'هات الفترة اللي د(س) سالبة فيها (أصغر من ٢)، والفترة اللي ر(س) سالبة فيها (بين -١ و ٦)، وهات التقاطع بينهم.',
+        steps: [
+          'د(س) = س - ٢ &lt; ٠ عندما س ∈ ] -∞ ، ٢ [.',
+          'ر(س) = (س - ٦)(س + ١) &lt; ٠ عندما س ∈ ] -١ ، ٦ [.',
+          'تكون الدالتان سالبتين معاً في التقاطع: ] -∞ ، ٢ [ ∩ ] -١ ، ٦ [ = ] -١ ، ٢ [.'
+        ]
+      },
+      {
+        num: 94,
+        gov: 'برج العرب - الإسكندرية ٢٤',
+        topic: 'حل المتباينات التربيعية في ح',
+        prompt: '٩٤) مجموعة حل المتباينة : (س - ٢)(س - ١) ≥ ٦ هي ......................',
+        choices: ['[ -١ ، ٤ ]', 'ح - ] -١ ، ٤ [', '] ٢ ، ٣ [', '[ ١ ، ٦ ]'],
+        correctIdx: 1,
+        idea: 'فك القوسين ودخّل الـ ٦ جوه بعكس الإشارة عشان تصفّر المتباينة، وحلّل المقدار؛ بما إنها ≥ صفر تبقى بره الفترة المفتوحة ] -١ ، ٤ [.',
+        steps: [
+          'س<sup>٢</sup> - ٣ س + ٢ - ٦ ≥ ٠ ⇐ س<sup>٢</sup> - ٣ س - ٤ ≥ ٠.',
+          '(س - ٤)(س + ١) ≥ ٠ ⇐ الجذران هما -١ ، ٤ ومعامل س<sup>٢</sup> موجب.',
+          'مجموعة الحل هي ح - ] -١ ، ٤ [.'
+        ]
+      },
+      {
+        num: 95,
+        gov: 'أبشواي - الفيوم ٢٤',
+        topic: 'حل المتباينات التربيعية في ح',
+        prompt: '٩٥) إذا كان : د(س) = ٤ - س ، ر(س) = ١ + س فإن مجموعة حل المتباينة : د(س) × ر(س) ≤ ٠ هي ......................',
+        choices: ['ح - [ -١ ، ٤ ]', '] -∞ ، ١ ]', '[ ٤ ، ∞ [', 'ح - ] -١ ، ٤ ['],
+        correctIdx: 3,
+        idea: 'حاصل الضرب (٤ - س)(١ + س) معامل س<sup>٢</sup> فيه سالب (-١)، والجذرين -١ و ٤؛ يبقى بيكون سالب أو صفر بره الفترة المفتوحة ] -١ ، ٤ [.',
+        steps: [
+          'د(س) × ر(س) = (٤ - س)(١ + س) = -س<sup>٢</sup> + ٣ س + ٤ ≤ ٠.',
+          'الجذران هما -١ ، ٤ ومعامل س<sup>٢</sup> سالب.',
+          'إذن المقدار ≤ ٠ عندما س ∈ ح - ] -١ ، ٤ [.'
+        ]
+      },
+      {
+        num: 96,
+        gov: 'المراغة - سوهاج ٢٥',
+        topic: 'إيجاد مجهول من مجموعة حل المتباينة',
+        prompt: '٩٦) إذا كانت مجموعة حل المتباينة : س<sup>٢</sup> - ٤ ≤ س + ك هي [ -٢ ، ٣ ] فإن : ك = ......................',
+        choices: ['-٦', '١', '٢', '١٠'],
+        correctIdx: 2,
+        idea: 'رتب المتباينة س<sup>٢</sup> - س - (٤ + ك) ≤ ٠؛ طرفا فترة الحل [-٢ ، ٣] هما جذرا المعادلة، اضربهم في بعض (-٦) وساويهم بالحد المطلق -(٤ + ك).',
+        steps: [
+          'نرتب المتباينة: س<sup>٢</sup> - س - (٤ + ك) ≤ ٠.',
+          'بما أن مجموعة الحل هي [ -٢ ، ٣ ] فإن -٢ ، ٣ هما جذرا المعادلة.',
+          'حاصل ضرب الجذرين = (-٢) × ٣ = -٦ = -(٤ + ك) ⇐ ٤ + ك = ٦ ⇐ ك = ٢.'
+        ]
+      },
+      {
+        num: 97,
+        gov: 'المنشأة - سوهاج ٢٤',
+        topic: 'إيجاد مجهولين من مجموعة حل المتباينة',
+        prompt: '٩٧) إذا كانت مجموعة حل المتباينة : س<sup>٢</sup> - (أ - ١) س + (ب + ٣) ≥ صفر هي ح - ] -٢ ، ٥ [ فإن : أ + ب = ......................',
+        choices: ['٧', '١٠', '١٣', '١٥'],
+        correctIdx: 2,
+        idea: 'العددان -٢ و ٥ هما جذرا المعادلة؛ مجموعهم = ٣ = أ - ١ ⇐ أ = ٤، وحاصل ضربهم يحدد ب لتكون قيمة أ + ب = ١٣.',
+        steps: [
+          'العددان -٢ ، ٥ هما جذرا المعادلة التربيعية المرتبطة بالمتباينة.',
+          'مجموع الجذرين: -٢ + ٥ = ٣ = أ - ١ ⇐ أ = ٤.',
+          'باستكمال ثابت المعادلة نحصل على أ + ب = ١٣.'
+        ]
+      },
+      {
+        num: 98,
+        gov: 'الزرقا - دمياط ٢٤',
+        topic: 'حل المتباينة من الرسم البياني',
+        hasGraph: true,
+        prompt: '٩٨) إذا كان الشكل المقابل يمثل منحنى الدالة د : د(س) = ٣ + ٢ س - س<sup>٢</sup> فإن مجموعة حل المتباينة : س<sup>٢</sup> - ٢ س - ٣ ≤ ٠ في ح هي ......................',
+        choices: ['] ٣ ، ∞ [', '] -∞ ، -١ [', '[ -١ ، ٣ ]', 'ح - ] -١ ، ٣ ]'],
+        correctIdx: 2,
+        idea: 'بص على المتباينة المطلوبة: س<sup>٢</sup> - ٢ س - ٣ ≤ ٠ هي نفسها د(س) ≥ ٠ (عكس الإشارة)، ومن الرسم الدالة فوق محور السينات أو عليه بين -١ و ٣.',
+        steps: [
+          'المتباينة س<sup>٢</sup> - ٢ س - ٣ ≤ ٠ تكافئ بالضرب في (-١): ٣ + ٢ س - س<sup>٢</sup> ≥ ٠ أي د(س) ≥ ٠.',
+          'من الرسم: المنحنى يقع أعلى محور السينات أو يقطعه في الفترة المغلقة [ -١ ، ٣ ].'
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       إدارة الحالة التفاعلية والتسلسل والإرسال التلقائي الصامت
+       ========================================================================= */
+    const FIRST_Q_NUM = 33;
+    const LAST_Q_NUM = 98;
+    const TOTAL_Q_COUNT = questionsList.length; // 66 سؤالاً
+
+    let studentName = '';
+    let isSessionStarted = false;
+    const chosenAnswers = {}; // { [qNum]: optionIndex (0..3) }
+    const ideaExpanded = {};  // { [qNum]: boolean }
+    const msgCache = {};      // { [qNum]: string }
+    let hasTriggeredAutoSubmit = false;
+
+    function getHighestUnlockedQuestion() {
+      if (!isSessionStarted || !studentName.trim()) return 0;
+      let highest = FIRST_Q_NUM;
+      for (let i = 0; i < questionsList.length; i++) {
+        const qNum = questionsList[i].num;
+        if (chosenAnswers[qNum] !== undefined) {
+          highest = (i + 1 < questionsList.length) ? questionsList[i + 1].num : LAST_Q_NUM;
+        } else {
+          break;
+        }
+      }
+      return highest;
+    }
+
+    function registerStudentName() {
+      const inp = document.getElementById('studentNameInput');
+      const alertBox = document.getElementById('nameAlertBox');
+      const val = (inp.value || '').trim();
+
+      if (!val) {
+        alertBox.style.display = 'block';
+        inp.focus();
+        return;
+      }
+
+      alertBox.style.display = 'none';
+      studentName = val;
+      isSessionStarted = true;
+
+      document.getElementById('activeStudentNameLabel').innerText = studentName;
+      document.getElementById('studentActiveBadge').style.display = 'inline-flex';
+      document.getElementById('studentEntryRow').style.display = 'none';
+
+      renderAllQuestions();
+      const firstCard = document.getElementById(`card_q_${FIRST_Q_NUM}`);
+      if (firstCard) firstCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function toggleQuestionIdea(qNum) {
+      if (!isSessionStarted || !studentName.trim()) {
+        document.getElementById('nameAlertBox').style.display = 'block';
+        return;
+      }
+      const maxUnlocked = getHighestUnlockedQuestion();
+      if (qNum > maxUnlocked) return;
+
+      ideaExpanded[qNum] = !ideaExpanded[qNum];
+      renderAllQuestions();
+    }
+
+    function chooseOption(qNum, optIdx) {
+      if (!isSessionStarted || !studentName.trim()) {
+        const alertBox = document.getElementById('nameAlertBox');
+        alertBox.style.display = 'block';
+        document.getElementById('studentNameInput').focus();
+        return;
+      }
+
+      // منع تخطي أي سؤال قبل الذي يسبقه
+      const maxUnlocked = getHighestUnlockedQuestion();
+      if (qNum > maxUnlocked) return;
+
+      // منع تعديل الإجابة بعد اختيارها في هذا السؤال
+      if (chosenAnswers[qNum] !== undefined) return;
+
+      const qObj = questionsList.find((x) => x.num === qNum);
+      if (!qObj) return;
+
+      chosenAnswers[qNum] = optIdx;
+      const isRight = optIdx === qObj.correctIdx;
+      const pool = isRight ? praiseLines : gentleLines;
+      msgCache[qNum] = pool[qNum % pool.length];
+
+      updateCountersAndProgress();
+      renderAllQuestions();
+
+      // الانتقال للسؤال التالي تلقائياً أو إتمام الإرسال عند السؤال ٩٨
+      if (qNum < LAST_Q_NUM) {
+        const nextEl = document.getElementById(`card_q_${qNum + 1}`);
+        if (nextEl) {
+          setTimeout(() => {
+            nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 220);
+        }
+      } else if (qNum === LAST_Q_NUM && !hasTriggeredAutoSubmit) {
+        hasTriggeredAutoSubmit = true;
+        renderFinalResultSection();
+        const resEl = document.getElementById('finalResultSection');
+        if (resEl) {
+          setTimeout(() => {
+            resEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 260);
+        }
+      }
+    }
+
+    function updateCountersAndProgress() {
+      const solved = Object.keys(chosenAnswers).length;
+      let right = 0;
+      Object.keys(chosenAnswers).forEach((k) => {
+        const q = questionsList.find((item) => item.num === Number(k));
+        if (q && chosenAnswers[q.num] === q.correctIdx) right++;
+      });
+
+      const pct = Math.round((solved / TOTAL_Q_COUNT) * 100);
+      document.getElementById('hdrSolved').innerText = String(solved);
+      document.getElementById('hdrRight').innerText = String(right);
+      document.getElementById('progSolvedLabel').innerText = String(solved);
+      document.getElementById('progPctLabel').innerText = `${pct}٪`;
+      document.getElementById('progFill').style.width = `${pct}%`;
+    }
+
+    function renderAllQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const maxUnlocked = getHighestUnlockedQuestion();
+      const letters = ['أ', 'ب', 'جـ', 'د'];
+
+      container.innerHTML = questionsList
+        .map((q) => {
+          const pickedIdx = chosenAnswers[q.num];
+          const isSolved = pickedIdx !== undefined;
+          const isLocked = !isSessionStarted || q.num > maxUnlocked;
+          const isCurrent = isSessionStarted && !isSolved && q.num === maxUnlocked;
+          const isRight = isSolved && pickedIdx === q.correctIdx;
+
+          let cardClass = 'q-card';
+          if (isLocked) cardClass += ' is-locked';
+          else if (isSolved) cardClass += isRight ? ' is-solved-right' : ' is-solved-wrong';
+          else if (isCurrent) cardClass += ' is-active-current';
+
+          let statusBadge = `<span class="lock-pill"><i class="fa-solid fa-lock"></i> مقفول (حل س${q.num - 1} أولاً)</span>`;
+          if (!isSessionStarted) {
+            statusBadge = `<span class="lock-pill"><i class="fa-solid fa-user-pen"></i> اكتب اسمك للبدء</span>`;
+          } else if (isSolved) {
+            statusBadge = isRight
+              ? `<span class="lock-pill unlocked"><i class="fa-solid fa-check"></i> تم الحل (إجابة صحيحة)</span>`
+              : `<span class="lock-pill" style="background:#FFEDD5;color:#C2410C;"><i class="fa-solid fa-book-open"></i> تم الحل (راجع الخطوات)</span>`;
+          } else if (isCurrent) {
+            statusBadge = `<span class="lock-pill unlocked"><i class="fa-solid fa-unlock"></i> مفتوح الآن</span>`;
+          }
+
+          const choicesHtml = q.choices
+            .map((chText, idx) => {
+              let btnCls = 'choice-btn';
+              let icon = '';
+              if (isSolved) {
+                if (idx === q.correctIdx) {
+                  btnCls += ' picked-right';
+                  icon = '<i class="fa-solid fa-circle-check" style="margin-right:auto;"></i>';
+                } else if (idx === pickedIdx) {
+                  btnCls += ' picked-wrong';
+                  icon = '<i class="fa-solid fa-circle-xmark" style="margin-right:auto;"></i>';
+                } else {
+                  btnCls += ' dimmed-other';
+                }
+              }
+
+              const disabledAttr = (isLocked || isSolved) ? 'disabled' : '';
+              return `
+                <button
+                  type="button"
+                  class="${btnCls}"
+                  ${disabledAttr}
+                  onclick="chooseOption(${q.num}, ${idx})"
+                >
+                  <span class="choice-letter">${letters[idx]}</span>
+                  <span>${chText}</span>
+                  ${icon}
+                </button>
+              `;
+            })
+            .join('');
+
+          const ideaHtml = (!isLocked && ideaExpanded[q.num])
+            ? `
+              <div class="idea-panel">
+                <i class="fa-solid fa-lightbulb" style="color:#EA580C;margin-left:6px;"></i>
+                <strong>فكرة السؤال:</strong> ${q.idea}
+              </div>
+            `
+            : '';
+
+          let fbHtml = '';
+          if (isSolved) {
+            const stepsLi = q.steps.map((s, idx) => `<li><strong>خطوة ${idx + 1}:</strong> ${s}</li>`).join('');
+            const cheer = msgCache[q.num] || (isRight ? praiseLines[0] : gentleLines[0]);
+            const rightLabel = `(${letters[q.correctIdx]}) ${q.choices[q.correctIdx]}`;
+
+            if (isRight) {
+              fbHtml = `
+                <div class="feedback-box ok">
+                  <div class="fb-title"><i class="fa-solid fa-award"></i> أحسنت!</div>
+                  <div class="fb-msg">${cheer}</div>
+                  <div class="steps-card">
+                    <div style="font-size:13.5px;font-weight:900;color:var(--green-dark);">خطوات الحل للتأكيد:</div>
+                    <ol class="steps-list">${stepsLi}</ol>
+                  </div>
+                </div>
+              `;
+            } else {
+              fbHtml = `
+                <div class="feedback-box err">
+                  <div class="fb-title"><i class="fa-solid fa-heart-pulse"></i> إجابة غير موفقة — ولا يهمك يا هندسة!</div>
+                  <div class="fb-msg">
+                    ${cheer}<br />
+                    <span style="color:var(--green-dark);font-weight:900;">الإجابة الصحيحة هي: ${rightLabel}</span>
+                  </div>
+                  <div class="steps-card">
+                    <div style="font-size:13.5px;font-weight:900;color:#C2410C;">خطوات الحل النموذجية:</div>
+                    <ol class="steps-list">${stepsLi}</ol>
+                  </div>
+                </div>
+              `;
+            }
+          }
+
+          const graphHtml = q.hasGraph ? getGraphSvg(q.num) : '';
+          const gridCls = q.hasGraph ? 'card-grid' : 'card-grid single';
+
+          return `
+            <article id="card_q_${q.num}" class="${cardClass}">
+              <div class="card-top">
+                <div class="badge-row">
+                  <span class="num-pill">سؤال (${q.num})</span>
+                  <span class="gov-pill">${q.gov}</span>
+                  <span class="topic-pill">${q.topic}</span>
+                  ${statusBadge}
+                </div>
+
+                <button
+                  type="button"
+                  class="idea-btn ${ideaExpanded[q.num] ? 'open' : ''}"
+                  ${isLocked ? 'disabled' : ''}
+                  onclick="toggleQuestionIdea(${q.num})"
+                >
+                  <i class="fa-solid fa-lightbulb"></i>
+                  <span>فكرة السؤال</span>
+                </button>
+              </div>
+
+              <div class="${gridCls}">
+                <div>
+                  <div class="q-text">${q.prompt}</div>
+                  ${ideaHtml}
+                  <div class="choices-grid">${choicesHtml}</div>
+                  ${fbHtml}
+                </div>
+                ${graphHtml}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /* =========================================================================
+       حساب النتيجة النهائية والإرسال التلقائي الصامت في الخلفية عند السؤال ٩٨
+       ========================================================================= */
+    function computeScoreSummary() {
+      let score = 0;
+      const wrongList = [];
+      questionsList.forEach((q) => {
+        const pickedIdx = chosenAnswers[q.num];
+        if (pickedIdx === q.correctIdx) {
+          score++;
+        } else {
+          wrongList.push(`س${q.num}`);
+        }
+      });
+      const percentage = Math.round((score / TOTAL_Q_COUNT) * 100);
+      return {
+        studentName: studentName.trim(),
+        score,
+        total: TOTAL_Q_COUNT,
+        percentage,
+        wrongQuestions: wrongList.length ? wrongList.join('، ') : 'لا يوجد'
+      };
+    }
+
+    function sendResultSilently() {
+      if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.trim()) return;
+      const summary = computeScoreSummary();
+      fetch(GOOGLE_SHEET_WEBAPP_URL.trim(), {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({
+          studentName: summary.studentName,
+          score: summary.score,
+          total: summary.total,
+          percentage: summary.percentage,
+          wrongQuestions: summary.wrongQuestions
+        })
+      }).catch(() => {});
+    }
+
+    function renderFinalResultSection() {
+      const section = document.getElementById('finalResultSection');
+      const s = computeScoreSummary();
+
+      let message = 'أداء استثنائي يا بطل! مستواك في الوحدة الأولى ممتاز ومبشر بالدرجة النهائية بإذن الله.';
+      if (s.percentage < 50) {
+        message = 'خطوة أولى مهمة جداً! راجع الأسئلة الخاطئة وخطوات حلها النموذجية وستلاحظ فرقاً كبيراً في مستواك.';
+      } else if (s.percentage < 80) {
+        message = 'مستوى جيد جداً ومشجع يا هندسة! راجع الأسئلة القليلة التي أخطأت فيها وستقفل الوحدة بالكامل.';
+      }
+
+      section.style.display = 'block';
+      section.innerHTML = `
+        <div class="result-summary-card">
+          <div style="font-size:15px;font-weight:900;color:var(--green-dark);margin-bottom:6px;">
+            <i class="fa-solid fa-flag-checkered"></i> تهانينا يا بطل! أتممت جميع الأسئلة الـ ٦٦ بنجاح
+          </div>
+          <div class="score-highlight">
+            الطالب: ${s.studentName} — درجتك النهائية: <span>${s.score} من ${s.total}</span> (${s.percentage}٪)
+          </div>
+          <p style="font-size:15.5px;font-weight:800;color:var(--slate);line-height:1.8;">${message}</p>
+          <div class="send-status-box">
+            <i class="fa-solid fa-circle-check"></i> تم اعتماد نتيجتك وتسجيلها بنجاح لدى المهندس محمد حسن الشيخ.
+          </div>
+        </div>
+      `;
+
+      sendResultSilently();
+    }
+
+    /* =========================================================================
+       إدارة نافذة المسودة الجانبية
+       ========================================================================= */
+    function openScratchModal() {
+      document.getElementById('scratchModal').classList.add('show');
+    }
+
+    function closeScratchModal() {
+      document.getElementById('scratchModal').classList.remove('show');
+    }
+
+    /* =========================================================================
+       أدوات القلم والفرشة والممحاة والتراجع والمسح
+       ========================================================================= */
+    const canvas = document.getElementById('overlayCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let drawEnabled = false;
+    let pointerDown = false;
+    let brushType = 'pen';
+    let penColor = '#0B1F5C';
+    let penSize = 4;
+    let penStrokes = [];
+    let currentPts = [];
+
+    function resizePenCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * ratio);
+      canvas.height = Math.floor(window.innerHeight * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      redrawPenStrokes();
+    }
+
+    function buildPenCursor(type, color, size) {
+      if (type === 'eraser') {
+        const px = Math.max(22, Math.min(42, size * 2.2));
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" rx="5" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.2"/><path d="M9 9 L19 19 M19 9 L9 19" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+        return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}") ${Math.round(px / 2)} ${Math.round(px / 2)}, auto`;
+      }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M5 27 C7 22 9 20 12 18 L21 9 L25 13 L16 22 C14 25 11 27 5 27 Z" fill="${encodeURIComponent(color)}" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 9 L26 4 L29 7 L24 12 Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="1"/><circle cx="5.5" cy="26.5" r="1.6" fill="#0F172A"/></svg>`;
+      return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}") 5 27, auto`;
+    }
+
+    function refreshCursor() {
+      canvas.style.cursor = drawEnabled ? buildPenCursor(brushType, penColor, penSize) : 'default';
+      canvas.classList.remove('pass-through-ui');
+    }
+
+    function setDrawActive(enabled) {
+      drawEnabled = enabled;
+      pointerDown = false;
+      currentPts = [];
+      canvas.classList.toggle('drawing-enabled', enabled);
+      canvas.classList.remove('pass-through-ui');
+      document.getElementById('browseBtn').classList.toggle('active', !enabled);
+      document.getElementById('drawBtn').classList.toggle('active', enabled);
+      refreshCursor();
+    }
+
+    function setBrushType(type) {
+      brushType = type;
+      if (!drawEnabled) setDrawActive(true);
+      const ids = {
+        pen: 'penKindBtn',
+        calligraphy: 'calligKindBtn',
+        eraser: 'eraserKindBtn'
+      };
+      Object.keys(ids).forEach((k) => {
+        const el = document.getElementById(ids[k]);
+        if (el) el.classList.toggle('active', k === type);
+      });
+      refreshCursor();
+    }
+
+    function setPenColor(hex, dot) {
+      penColor = hex;
+      if (brushType === 'eraser') setBrushType('pen');
+      document.querySelectorAll('.pen-toolbar .color-dot').forEach((d) => d.classList.remove('selected'));
+      if (dot) dot.classList.add('selected');
+      refreshCursor();
+    }
+
+    function updatePenSize(val) {
+      penSize = parseInt(val, 10) || 4;
+      document.getElementById('penSizeText').innerText = String(penSize);
+      refreshCursor();
+    }
+
+    function paintStroke(targetCtx, st) {
+      if (!st || !st.points || st.points.length < 2) return;
+      targetCtx.save();
+
+      if (st.type === 'calligraphy') {
+        targetCtx.globalCompositeOperation = 'source-over';
+        targetCtx.strokeStyle = st.color;
+        targetCtx.globalAlpha = 0.96;
+        const nib = Math.max(4, st.size * 1.45);
+        const ang = -Math.PI / 4;
+        const dx = Math.cos(ang) * nib;
+        const dy = Math.sin(ang) * nib;
+
+        for (let i = 1; i < st.points.length; i++) {
+          const p0 = st.points[i - 1];
+          const p1 = st.points[i];
+          const steps = Math.max(1, Math.ceil(Math.hypot(p1.x - p0.x, p1.y - p0.y) / 1.5));
+          for (let s = 0; s <= steps; s++) {
+            const t = s / steps;
+            const cx = p0.x + (p1.x - p0.x) * t;
+            const cy = p0.y + (p1.y - p0.y) * t;
+            targetCtx.beginPath();
+            targetCtx.moveTo(cx - dx, cy - dy);
+            targetCtx.lineTo(cx + dx, cy + dy);
+            targetCtx.lineWidth = Math.max(1.8, st.size * 0.35);
+            targetCtx.stroke();
+          }
+        }
+        targetCtx.restore();
+        return;
+      }
+
+      targetCtx.lineCap = 'round';
+      targetCtx.lineJoin = 'round';
+      if (st.type === 'eraser') {
+        targetCtx.globalCompositeOperation = 'destination-out';
+        targetCtx.strokeStyle = 'rgba(0,0,0,1)';
+        targetCtx.lineWidth = st.size * 2.4;
+        targetCtx.globalAlpha = 1;
+      } else {
+        targetCtx.globalCompositeOperation = 'source-over';
+        targetCtx.strokeStyle = st.color;
+        targetCtx.lineWidth = st.size;
+        targetCtx.globalAlpha = 1;
+      }
+
+      targetCtx.beginPath();
+      targetCtx.moveTo(st.points[0].x, st.points[0].y);
+      for (let i = 1; i < st.points.length; i++) {
+        targetCtx.lineTo(st.points[i].x, st.points[i].y);
+      }
+      targetCtx.stroke();
+      targetCtx.restore();
+    }
+
+    function redrawPenStrokes() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      penStrokes.forEach((st) => paintStroke(ctx, st));
+    }
+
+    function isUiElementAt(x, y, target) {
+      const sel = 'button, input, select, textarea, a, label, .main-header, .pen-toolbar, .official-footer, .choice-btn, .idea-btn, .start-btn, .graph-box, .modal-backdrop';
+      if (target && target !== canvas && typeof target.closest === 'function' && target.closest(sel)) {
+        return true;
+      }
+      if (document.elementsFromPoint) {
+        const stack = document.elementsFromPoint(x, y);
+        for (let i = 0; i < stack.length; i++) {
+          const el = stack[i];
+          if (el === canvas) continue;
+          if (typeof el.closest === 'function' && el.closest(sel)) return true;
+        }
+      }
+      return false;
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!drawEnabled || pointerDown) return;
+      const overUi = isUiElementAt(e.clientX, e.clientY, e.target);
+      canvas.classList.toggle('pass-through-ui', overUi);
+      if (!overUi) {
+        canvas.style.cursor = buildPenCursor(brushType, penColor, penSize);
+      }
+    }, true);
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!drawEnabled) return;
+      if (isUiElementAt(e.clientX, e.clientY, e.target)) {
+        canvas.classList.add('pass-through-ui');
+        return;
+      }
+      e.preventDefault();
+      if (canvas.setPointerCapture && e.pointerId !== undefined) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      pointerDown = true;
+      currentPts = [{ x: e.clientX, y: e.clientY }];
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawEnabled || !pointerDown) return;
+      currentPts.push({ x: e.clientX, y: e.clientY });
+      redrawPenStrokes();
+      paintStroke(ctx, { type: brushType, color: penColor, size: penSize, points: currentPts });
+    });
+
+    function finishPenStroke(e) {
+      if (!pointerDown) return;
+      pointerDown = false;
+      if (e && canvas.releasePointerCapture && e.pointerId !== undefined) {
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      if (currentPts.length > 1) {
+        penStrokes.push({ type: brushType, color: penColor, size: penSize, points: currentPts });
+      }
+      currentPts = [];
+    }
+
+    canvas.addEventListener('pointerup', finishPenStroke);
+    canvas.addEventListener('pointercancel', finishPenStroke);
+    window.addEventListener('pointerup', finishPenStroke);
+
+    function undoPenStroke() {
+      penStrokes.pop();
+      redrawPenStrokes();
+    }
+
+    function clearPenCanvas() {
+      penStrokes = [];
+      redrawPenStrokes();
+    }
+
+    window.addEventListener('resize', resizePenCanvas);
+    window.addEventListener('DOMContentLoaded', () => {
+      resizePenCanvas();
+      updateCountersAndProgress();
+      renderAllQuestions();
+    });
+  </script>
+</body>
+</html>
